@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { brandPath, categoryPath, groupByDepartment } from '@/lib/catalogue/format'
-import { getBrands, getCategories } from '@/lib/catalogue/queries'
+import { getBrands, getListedCategories } from '@/lib/catalogue/queries'
 import { Container } from './Container'
 import { EcgLine } from './EcgLine'
 import type { MenuGroup } from './EquipmentMenu'
@@ -13,7 +13,7 @@ import { SearchForm } from './SearchForm'
 
 /** Stays in view on scroll while the top bar above it scrolls away. */
 export async function SiteHeader() {
-  const [categories, brands] = await Promise.all([getCategories('equipment'), getBrands()])
+  const [categories, brands] = await Promise.all([getListedCategories('equipment'), getBrands()])
   const equipment: MenuGroup[] = groupByDepartment(categories).map((group) => ({
     label: group.label,
     items: group.categories.map((category) => ({

@@ -1,9 +1,11 @@
 import { Container } from '@/components/Container'
+import { JsonLd } from '@/components/JsonLd'
 import { PageIntro } from '@/components/PageIntro'
 import { QuoteButton } from '@/components/QuoteButton'
 import { ShowroomDetails } from '@/components/ShowroomDetails'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { getSettings } from '@/lib/get-settings'
+import { businessJsonLd } from '@/lib/seo/json-ld'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { showroomMap } from '@/lib/site-settings'
 
@@ -18,6 +20,7 @@ export default async function ContactPage() {
   const settings = await getSettings()
   return (
     <Container className="py-6 md:py-8">
+      <JsonLd data={businessJsonLd(settings)} />
       <PageIntro
         trail={[{ label: 'Contact and showroom', href: '/contact' }]}
         title="Contact and showroom"

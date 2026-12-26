@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound, permanentRedirect } from 'next/navigation'
+import { permanentRedirect } from 'next/navigation'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { Container } from '@/components/Container'
@@ -22,6 +22,7 @@ import {
   productPhotos,
 } from '@/lib/catalogue/format'
 import { getAllProducts, getProduct, getRelatedProducts } from '@/lib/catalogue/queries'
+import { movedOrNotFound } from '@/lib/redirects'
 import { productJsonLd } from '@/lib/seo/json-ld'
 import { pageMetadata, shorten, siteUrl } from '@/lib/seo/metadata'
 import type { Brand, Category, Media } from '@/payload-types'
@@ -55,7 +56,7 @@ export default async function ProductPage({ params }: Props) {
   const { category: categorySlug, product: productSlug } = await params
   const product = await getProduct(productSlug)
   const category = loaded<Category>(product?.category)
-  if (!product || !category) notFound()
+  if (!product || !category) return movedOrNotFound(`/equipment/${categorySlug}/${productSlug}`)
 
   const path = `${categoryPath(category)}/${product.slug}`
   // The product moved to another category: send the old address on for good.
@@ -85,7 +86,7 @@ export default async function ProductPage({ params }: Props) {
           model: product.model,
           summary: product.summary,
           path,
-          brand: brand?.name ?? '',
+          brand: brand?.name,
           category: category.title,
           images: photos.map(({ url }) => url),
           stockStatus: product.stockStatus,

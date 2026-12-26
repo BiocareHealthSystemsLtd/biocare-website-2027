@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { isAdmin } from '@/lib/access'
+import { refreshAfterChange, refreshAfterDelete } from './hooks/refresh-site'
 
 export const Redirects: CollectionConfig = {
   slug: 'redirects',
@@ -9,9 +10,10 @@ export const Redirects: CollectionConfig = {
     useAsTitle: 'from',
     defaultColumns: ['from', 'to'],
     description:
-      'Sends an old address permanently (301) to its new page. Starts working when the old site is migrated in phase 5.',
+      'Sends an old address to its new page for good.',
   },
   access: { read: isAdmin, create: isAdmin, update: isAdmin, delete: isAdmin },
+  hooks: { afterChange: [refreshAfterChange], afterDelete: [refreshAfterDelete] },
   fields: [
     {
       name: 'from',

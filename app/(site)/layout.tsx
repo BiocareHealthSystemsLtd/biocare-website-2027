@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import { Archivo, IBM_Plex_Sans } from 'next/font/google'
 import type { ReactNode } from 'react'
 
+import { Analytics } from '@/components/Analytics'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { TopBar } from '@/components/TopBar'
 import { getSettings } from '@/lib/get-settings'
-import { siteUrl } from '@/lib/seo/metadata'
+import { isLaunched, siteUrl } from '@/lib/seo/metadata'
 import '../globals.css'
 
 // Edits in the admin show at once; this also picks up edits made on another Vercel address.
@@ -29,8 +30,7 @@ const plex = IBM_Plex_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  // Keeps the unfinished site out of Google. Remove on launch day.
-  robots: { index: false, follow: false },
+  ...(isLaunched ? {} : { robots: { index: false, follow: false } }),
 }
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
@@ -50,6 +50,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           {children}
         </main>
         <SiteFooter settings={settings} />
+        <Analytics />
       </body>
     </html>
   )

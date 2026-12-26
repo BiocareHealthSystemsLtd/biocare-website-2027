@@ -140,3 +140,36 @@ Decision: these lists sit under Settings in the admin, and an empty list does no
 Clients can only be saved once permission is ticked.
 Why: only facts management can prove are published. Claims on the old site without proof, such as
 licences without a number and "exclusive supplier", were not carried over.
+
+## Phase 5
+
+### 2026-12-27: Old addresses are handled by their own routes, not middleware
+Decision: `/products`, `/blog` and `/faq` look up the Redirects collection and answer 301. An old
+address that is not in the list goes to its section, never to a 404. Pages that move inside the new
+site answer 308, which Google treats the same. The www to apex redirect is a domain setting in Vercel.
+Why: middleware would check the database on every page view; only old addresses need the check.
+
+### 2026-12-27: The old site was not WordPress
+Decision: the redirect map in `docs/redirects.csv` was built from the old sitemap: 1,646 product
+addresses, 10 categories and 11 articles. Each product goes to its category or range now, and to its
+own page once that product is imported and published.
+Why: product pages do not exist until sales and the engineer have checked them.
+
+### 2026-12-27: Brand and model are optional
+Decision: a product can be saved without a brand or model.
+Why: most furniture, trolleys and instruments have neither, and we do not invent them.
+
+### 2026-12-27: Empty categories stay out of menus, lists and the sitemap
+Decision: a category is listed once it has a published product, and a range once it has items. Its
+page works before then, but is marked `noindex`.
+Why: old addresses need somewhere to go now, without showing visitors a menu of empty pages.
+
+### 2026-12-27: Statistics load only after a yes
+Decision: Tag Manager is not loaded until the visitor agrees, and the site shows no notice until
+`NEXT_PUBLIC_GTM_ID` is set.
+Why: the Data Protection Act asks for consent, and no request to Google is the clearest "no".
+
+### 2026-12-27: Google is let in by the domain, not by hand
+Decision: the site is `noindex` unless it is the production site and `NEXT_PUBLIC_SITE_URL` is
+biocarehealthsystems.co.ke.
+Why: nobody has to remember to remove the block on launch day, and previews can never be indexed.

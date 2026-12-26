@@ -16,6 +16,8 @@
     "test:e2e": "playwright test",
     "payload": "payload",
     "content:load": "payload run scripts/load-content.ts",
+    "import:products": "payload run scripts/import-products.ts",
+    "import:redirects": "payload run scripts/import-redirects.ts",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap"
   },

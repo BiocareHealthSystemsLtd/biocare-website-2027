@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
 
 import { Container } from '@/components/Container'
 import { PageIntro } from '@/components/PageIntro'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { categoryPath, loaded, loadedList, productPath } from '@/lib/catalogue/format'
 import { getCategories, getCategory } from '@/lib/catalogue/queries'
+import { movedOrNotFound } from '@/lib/redirects'
 import { pageMetadata, shorten, siteUrl } from '@/lib/seo/metadata'
 import type { Product } from '@/payload-types'
 
@@ -35,8 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function RangePage({ params }: Props) {
-  const range = await getCategory('consumables', (await params).range)
-  if (!range) notFound()
+  const { range: slug } = await params
+  const range = await getCategory('consumables', slug)
+  if (!range) return movedOrNotFound(`/consumables/${slug}`)
   const items = (range.items ?? []).map((item) => ({
     ...item,
     machines: loadedList<Product>(item.compatibleWith).filter(

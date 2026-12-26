@@ -149,8 +149,11 @@ export interface Product {
    * Brand and model, for example "Dymind DH36".
    */
   name: string;
-  brand: number | Brand;
-  model: string;
+  /**
+   * Leave empty for furniture and items without a brand.
+   */
+  brand?: (number | null) | Brand;
+  model?: string | null;
   category: number | Category;
   /**
    * For example "3-part auto hematology analyzer".
@@ -540,7 +543,7 @@ export interface Enquiry {
   createdAt: string;
 }
 /**
- * Sends an old address permanently (301) to its new page. Starts working when the old site is migrated in phase 5.
+ * Sends an old address to its new page for good.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".

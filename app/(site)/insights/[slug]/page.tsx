@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { notFound } from 'next/navigation'
 
 import { Container } from '@/components/Container'
 import { JsonLd } from '@/components/JsonLd'
@@ -10,6 +9,7 @@ import { RichContent } from '@/components/RichContent'
 import { loaded, loadedList, longDate } from '@/lib/catalogue/format'
 import { getPost, getPosts } from '@/lib/content/queries'
 import { articleJsonLd } from '@/lib/seo/json-ld'
+import { movedOrNotFound } from '@/lib/redirects'
 import { pageMetadata, shorten } from '@/lib/seo/metadata'
 import type { Media, Product } from '@/payload-types'
 
@@ -31,8 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const post = await getPost((await params).slug)
-  if (!post) notFound()
+  const { slug } = await params
+  const post = await getPost(slug)
+  if (!post) return movedOrNotFound(`/insights/${slug}`)
   const { title, summary, author, publishedOn, reviewedOn, body } = post
   const path = `/insights/${post.slug}`
   const photo = loaded<Media>(post.photo)
