@@ -9,6 +9,7 @@ import config from '@payload-config'
 import { convertMarkdownToLexical, editorConfigFactory } from '@payloadcms/richtext-lexical'
 import { getPayload } from 'payload'
 
+import { consumableRanges, equipmentCategories } from '../content/categories'
 import { packages } from '../content/packages'
 import { parseMarkdown } from '../lib/content/parse-markdown'
 
@@ -16,7 +17,7 @@ const payload = await getPayload({ config })
 const editorConfig = await editorConfigFactory.default({ config: payload.config })
 const context = { skipRefresh: true }
 
-const isNew = async (collection: 'pages' | 'posts' | 'solutions', slug: string) => {
+const isNew = async (collection: 'categories' | 'pages' | 'posts' | 'solutions', slug: string) => {
   const where = { slug: { equals: slug } }
   const { docs } = await payload.find({ collection, where, limit: 1, draft: true })
   if (docs.length) console.log(`kept     ${collection}/${slug}`)
@@ -36,6 +37,16 @@ const readFolder = (folder: string) =>
         body: convertMarkdownToLexical({ editorConfig, markdown: body }),
       }
     })
+
+const categories = [
+  ...equipmentCategories.map((item) => ({ ...item, type: 'equipment' as const })),
+  ...consumableRanges.map((item) => ({ ...item, type: 'consumables' as const })),
+]
+for (const data of categories) {
+  if (!(await isNew('categories', data.slug))) continue
+  const { id } = await payload.create({ collection: 'categories', data, context })
+  console.log(`added    categories/${data.slug} (${id})`)
+}
 
 for (const { slug, title, seo, body } of readFolder('pages')) {
   if (!(await isNew('pages', slug))) continue

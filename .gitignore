@@ -12,6 +12,9 @@ next-env.d.ts
 .env.*
 !.env.example
 
+# the filled-in product sheet and its photos: prices stay out of the public repo
+/data/
+
 # local uploads, used while R2 is switched off
 /media/
 

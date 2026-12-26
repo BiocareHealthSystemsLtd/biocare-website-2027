@@ -69,10 +69,10 @@ export const Products: CollectionConfig = {
                   name: 'brand',
                   type: 'relationship',
                   relationTo: 'brands',
-                  required: true,
                   access: editorsOnly,
+                  admin: { description: 'Leave empty for furniture and items without a brand.' },
                 },
-                { name: 'model', type: 'text', required: true, access: editorsOnly },
+                { name: 'model', type: 'text', access: editorsOnly },
               ],
             },
             {

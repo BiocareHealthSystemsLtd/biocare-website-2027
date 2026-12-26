@@ -1,0 +1,80 @@
+type Department = 'laboratory' | 'imaging' | 'theatre-icu' | 'maternity' | 'furniture' | 'dental'
+type CategoryText = {
+  slug: string
+  title: string
+  department?: Department
+  intro: string
+}
+
+/** Machines and furniture. The slug is the web address and never changes once the site is live. */
+export const equipmentCategories: CategoryText[] = [
+  { slug: 'hematology-analyzers', title: 'Hematology analyzers', department: 'laboratory', intro: '3-part and 5-part analyzers for full blood counts, and coagulation analyzers, with reagents kept in Nairobi.' },
+  { slug: 'chemistry-analyzers', title: 'Chemistry analyzers', department: 'laboratory', intro: 'Semi-automated, fully automated and dry chemistry analyzers for liver, kidney, lipid and glucose tests.' },
+  { slug: 'immunoassay-analyzers', title: 'Immunoassay analyzers', department: 'laboratory', intro: 'Fluorescence and chemiluminescence analyzers for hormones, cardiac markers and infection markers.' },
+  { slug: 'electrolyte-and-blood-gas-analyzers', title: 'Electrolyte and blood gas analyzers', department: 'laboratory', intro: 'Analyzers for sodium, potassium, chloride and blood gases, for laboratories and critical care.' },
+  { slug: 'urine-analyzers', title: 'Urine analyzers', department: 'laboratory', intro: 'Strip readers that give consistent urinalysis results and print them.' },
+  { slug: 'glucose-and-hemoglobin-meters', title: 'Glucose and hemoglobin meters', department: 'laboratory', intro: 'Hand-held and continuous meters for clinics, outreach and home use.' },
+  { slug: 'microscopes', title: 'Microscopes', department: 'laboratory', intro: 'Binocular and operating microscopes for laboratories, teaching and eye clinics.' },
+  { slug: 'centrifuges', title: 'Centrifuges', department: 'laboratory', intro: 'Benchtop centrifuges for blood and urine samples.' },
+  { slug: 'medical-refrigerators', title: 'Medical refrigerators', department: 'laboratory', intro: 'Vaccine, laboratory and blood bank refrigerators, with the thermometers to check them.' },
+  { slug: 'autoclaves-and-sterilisers', title: 'Autoclaves and sterilisers', department: 'laboratory', intro: 'Steam sterilisers from small benchtop models to 100 litres.' },
+  { slug: 'incubators-ovens-and-water-baths', title: 'Incubators, ovens and water baths', department: 'laboratory', intro: 'Controlled heat for culture, drying, histology and sample preparation.' },
+  { slug: 'laboratory-mixers-and-shakers', title: 'Laboratory mixers and shakers', department: 'laboratory', intro: 'Roller mixers, vortex mixers, rotators and stirrers for samples and reagents.' },
+  { slug: 'general-laboratory-equipment', title: 'General laboratory equipment', department: 'laboratory', intro: 'Biosafety cabinets, balances, counters, distillers, pH meters and other bench equipment.' },
+  { slug: 'ups-and-power-backup', title: 'UPS and power backup', department: 'laboratory', intro: 'UPS units, voltage regulators and solar backup that protect medical equipment from power cuts.' },
+  { slug: 'x-ray-machines', title: 'X-ray machines', department: 'imaging', intro: 'Fixed, mobile, portable and dental digital X-ray systems, and C-arms.' },
+  { slug: 'ultrasound-machines', title: 'Ultrasound machines', department: 'imaging', intro: 'Black and white and colour Doppler ultrasound machines.' },
+  { slug: 'ct-and-mri-scanners', title: 'CT and MRI scanners', department: 'imaging', intro: 'CT, MRI and PET systems, planned with you from site preparation to handover.' },
+  { slug: 'x-ray-printers-and-viewers', title: 'X-ray printers and viewers', department: 'imaging', intro: 'Dry film printers, ultrasound printers and film viewers.' },
+  { slug: 'patient-monitors-and-ecg', title: 'Patient monitors and ECG machines', department: 'theatre-icu', intro: 'Bedside monitors, vital signs monitors and ECG machines for wards, theatre and ICU.' },
+  { slug: 'ventilators-and-cpap', title: 'Ventilators and CPAP', department: 'theatre-icu', intro: 'ICU and transport ventilators, CPAP and BiPAP machines for adults and newborns.' },
+  { slug: 'anaesthesia-machines', title: 'Anaesthesia machines', department: 'theatre-icu', intro: 'Anaesthesia workstations and vaporisers for operating theatres.' },
+  { slug: 'operating-tables', title: 'Operating tables', department: 'theatre-icu', intro: 'Hydraulic and electric operating tables for general and specialist surgery.' },
+  { slug: 'theatre-lights', title: 'Theatre and examination lights', department: 'theatre-icu', intro: 'Ceiling and mobile lights for theatres, minor procedures and examination rooms.' },
+  { slug: 'diathermy-machines', title: 'Diathermy machines', department: 'theatre-icu', intro: 'Electrosurgical units for cutting and coagulation.' },
+  { slug: 'suction-machines', title: 'Suction machines', department: 'theatre-icu', intro: 'Electric suction units for theatre, wards and maternity.' },
+  { slug: 'infusion-and-syringe-pumps', title: 'Infusion and syringe pumps', department: 'theatre-icu', intro: 'Infusion, syringe and feeding pumps, and blood warmers.' },
+  { slug: 'defibrillators', title: 'Defibrillators', department: 'theatre-icu', intro: 'Defibrillators and automatic external defibrillators (AED).' },
+  { slug: 'oxygen-concentrators-and-cylinders', title: 'Oxygen concentrators and cylinders', department: 'theatre-icu', intro: 'Concentrators, cylinders, regulators and flowmeters.' },
+  { slug: 'surgical-instruments', title: 'Surgical instruments', department: 'theatre-icu', intro: 'Single instruments and complete sets for theatre, maternity and minor procedures.' },
+  { slug: 'delivery-beds', title: 'Delivery and gynaecology beds', department: 'maternity', intro: 'Hydraulic and mechanical delivery beds and gynaecology examination beds.' },
+  { slug: 'baby-incubators-and-warmers', title: 'Baby incubators and warmers', department: 'maternity', intro: 'Incubators, radiant warmers, resuscitation units, phototherapy and cots for newborn care.' },
+  { slug: 'fetal-monitors-and-dopplers', title: 'Fetal monitors and dopplers', department: 'maternity', intro: 'Fetal monitors, dopplers and fetoscopes for antenatal clinics and labour wards.' },
+  { slug: 'hospital-beds', title: 'Hospital beds', department: 'furniture', intro: 'Manual and electric ward beds, ICU beds and mattresses.' },
+  { slug: 'hospital-trolleys', title: 'Hospital trolleys', department: 'furniture', intro: 'Patient, emergency, dressing, medicine and instrument trolleys.' },
+  { slug: 'examination-couches', title: 'Examination couches', department: 'furniture', intro: 'Couches for consulting, treatment and physiotherapy rooms.' },
+  { slug: 'wheelchairs-and-patient-chairs', title: 'Wheelchairs and patient chairs', department: 'furniture', intro: 'Wheelchairs, walking aids, and chairs for dialysis, blood donation and phlebotomy.' },
+  { slug: 'ward-and-clinic-furniture', title: 'Ward and clinic furniture', department: 'furniture', intro: 'Lockers, screens, stools, drip stands and seating.' },
+  { slug: 'bp-machines-and-diagnostic-sets', title: 'BP machines and diagnostic sets', department: 'furniture', intro: 'Blood pressure machines, stethoscopes, otoscopes, pulse oximeters and scales for consulting rooms.' },
+  { slug: 'dental-chairs', title: 'Dental chairs and compressors', department: 'dental', intro: 'Dental units and the compressors that run them.' },
+]
+
+/** Ranges of reagents and disposables. */
+export const consumableRanges: CategoryText[] = [
+  { slug: 'hematology-reagents', title: 'Hematology and coagulation reagents', department: 'laboratory', intro: 'Diluents, lyses, cleaners and controls for hematology analyzers, and coagulation reagents.' },
+  { slug: 'chemistry-reagents', title: 'Chemistry reagents', department: 'laboratory', intro: 'Reagent kits, discs, calibrators and controls for chemistry and electrolyte analyzers.' },
+  { slug: 'immunoassay-test-kits', title: 'Immunoassay test kits', department: 'laboratory', intro: 'Test kits for fluorescence and other immunoassay readers, listed by marker.' },
+  { slug: 'rapid-test-kits', title: 'Rapid test kits', department: 'laboratory', intro: 'Rapid and latex tests for infections, pregnancy and other common checks.' },
+  { slug: 'urinalysis-strips', title: 'Urinalysis strips', department: 'laboratory', intro: 'Strips for reading by eye or with a urine analyzer.' },
+  { slug: 'glucose-strips-and-lancets', title: 'Glucose and hemoglobin strips', department: 'laboratory', intro: 'Strips and lancets for glucose and hemoglobin meters.' },
+  { slug: 'blood-grouping-reagents', title: 'Blood grouping reagents', department: 'laboratory', intro: 'Antisera and other reagents for blood grouping and cross-matching.' },
+  { slug: 'microbiology-media-and-discs', title: 'Microbiology media and discs', department: 'laboratory', intro: 'Culture media, antibiotic discs, swabs and loops.' },
+  { slug: 'stains-and-histology', title: 'Stains and histology supplies', department: 'laboratory', intro: 'Stains, fixatives, wax and blades for microscopy and histology.' },
+  { slug: 'laboratory-chemicals', title: 'Laboratory chemicals', department: 'laboratory', intro: 'Acids, salts, solvents and buffers for laboratories and schools.' },
+  { slug: 'laboratory-glassware-and-plastics', title: 'Laboratory glassware and plastics', department: 'laboratory', intro: 'Tubes, slides, beakers, racks, cuvettes and sample containers.' },
+  { slug: 'pipettes-and-tips', title: 'Pipettes and tips', department: 'laboratory', intro: 'Fixed and adjustable pipettes with matching tips.' },
+  { slug: 'blood-collection-tubes-and-needles', title: 'Blood collection tubes and needles', department: 'laboratory', intro: 'Vacuum tubes, needles, tourniquets and blood bags.' },
+  { slug: 'x-ray-film-and-printing-paper', title: 'X-ray film and printing paper', department: 'imaging', intro: 'Dry film, and paper for ultrasound, ECG and laboratory printers.' },
+  { slug: 'syringes-cannulas-and-infusion-sets', title: 'Syringes, cannulas and infusion sets', department: 'theatre-icu', intro: 'Syringes, needles, cannulas and giving sets.' },
+  { slug: 'catheters-and-tubes', title: 'Catheters, tubes and airway supplies', department: 'theatre-icu', intro: 'Urinary catheters, feeding tubes, airways, breathing circuits and resuscitators.' },
+  { slug: 'sutures-and-surgical-blades', title: 'Sutures and surgical blades', department: 'theatre-icu', intro: 'Surgical blades, handles and sutures.' },
+  { slug: 'dressings-and-bandages', title: 'Dressings, bandages and supports', department: 'theatre-icu', intro: 'Gauze, bandages, plaster of Paris, strapping and orthopaedic supports.' },
+  { slug: 'gloves-and-masks', title: 'Gloves, masks and eye protection', department: 'theatre-icu', intro: 'Protective wear for staff and patients.' },
+  { slug: 'gowns-linen-and-mackintosh', title: 'Gowns, linen and mackintosh', department: 'theatre-icu', intro: 'Theatre and patient gowns, aprons, bed linen and footwear.' },
+  { slug: 'patient-monitor-and-diathermy-accessories', title: 'Monitor and diathermy accessories', department: 'theatre-icu', intro: 'Cables, probes, electrodes and plates for monitors, ECG and diathermy machines.' },
+  { slug: 'dialysis-supplies', title: 'Dialysis supplies', department: 'theatre-icu', intro: 'Dialysers, bloodlines and related supplies.' },
+  { slug: 'dental-supplies', title: 'Dental supplies and instruments', department: 'dental', intro: 'Handpieces, impression materials, orthodontic supplies and hand instruments.' },
+  { slug: 'disinfectants-and-cleaning', title: 'Disinfectants and cleaning', intro: 'Alcohols, chlorine products and hand hygiene for clinics and laboratories.' },
+  { slug: 'waste-and-sharps-containers', title: 'Waste and sharps containers', intro: 'Colour-coded bins, liners and safety boxes for medical waste.' },
+  { slug: 'spare-parts', title: 'Spare parts and service kits', intro: 'Parts and service kits for the analyzers and machines we support. Tell us the model and serial number.' },
+]
