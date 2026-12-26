@@ -8,6 +8,7 @@ import { EcgLine } from './EcgLine'
 import type { MenuGroup } from './EquipmentMenu'
 import { DesktopNav, PhoneNav } from './MainNav'
 import { QuoteButton } from './QuoteButton'
+import { QuoteCount } from './QuoteList'
 import { SearchForm } from './SearchForm'
 
 /** Stays in view on scroll while the top bar above it scrolls away. */
@@ -43,7 +44,9 @@ export async function SiteHeader() {
         </Link>
         <DesktopNav equipment={equipment} />
         <SearchForm className="ml-auto hidden w-60 xl:flex" />
-        <QuoteButton className="ml-auto px-2.5 text-label md:px-5 md:text-body xl:ml-0" />
+        <QuoteButton className="ml-auto px-2.5 text-label md:px-5 md:text-body xl:ml-0">
+          <QuoteCount />
+        </QuoteButton>
         <PhoneNav />
       </Container>
       <EcgLine />
