@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets: only the example file is committed
+.env
+.env.*
+!.env.example
+
+# local uploads, used while R2 is switched off
+/media/
+
+# tests
+/test-results/
+/playwright-report/
+/coverage/
+
+# tools and system
+.vercel/
+.claude/settings.local.json
+*.log
+.DS_Store
+Thumbs.db

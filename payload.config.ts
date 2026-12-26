@@ -1,0 +1,35 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { buildConfig } from 'payload'
+import sharp from 'sharp'
+
+import { Media } from './collections/Media'
+import { Users } from './collections/Users'
+import { r2Storage } from './lib/storage/r2'
+
+const root = path.dirname(fileURLToPath(import.meta.url))
+
+export default buildConfig({
+  admin: {
+    user: Users.slug,
+    importMap: {
+      baseDir: root,
+      importMapFile: path.resolve(root, 'app/(payload)/admin/importMap.js'),
+    },
+    meta: { titleSuffix: ' | Biocare admin' },
+  },
+  collections: [Users, Media],
+  editor: lexicalEditor(),
+  secret: process.env.PAYLOAD_SECRET || '',
+  typescript: { outputFile: path.resolve(root, 'payload-types.ts') },
+  db: postgresAdapter({
+    pool: { connectionString: process.env.DATABASE_URI || '' },
+    migrationDir: path.resolve(root, 'migrations'),
+    // The database only ever changes through migrations.
+    push: false,
+  }),
+  sharp,
+  plugins: [r2Storage()],
+})
