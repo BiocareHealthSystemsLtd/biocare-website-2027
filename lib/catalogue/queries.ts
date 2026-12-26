@@ -1,12 +1,9 @@
-import config from '@payload-config'
-import { getPayload, type Where } from 'payload'
+import type { Where } from 'payload'
 import { cache } from 'react'
 
+import { connect } from '@/lib/connect'
 import type { Brand, Category, Product } from '@/payload-types'
 import { loaded } from './format'
-
-// Without a database (GitHub checks) the catalogue is simply empty.
-const connect = async () => (process.env.DATABASE_URI ? getPayload({ config }) : null)
 
 const published: Where = { _status: { equals: 'published' } }
 

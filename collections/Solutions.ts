@@ -3,6 +3,9 @@ import type { CollectionConfig } from 'payload'
 import { isAdmin, isAdminOrEditor, staffOrPublished } from '@/lib/access'
 import { seoField } from './fields/seo'
 import { slugField } from './fields/slug'
+import { refreshAfterChange, refreshAfterDelete } from './hooks/refresh-site'
+
+const isPackage = (data: { type?: string } | undefined) => data?.type === 'package'
 
 export const Solutions: CollectionConfig = {
   slug: 'solutions',
@@ -18,6 +21,7 @@ export const Solutions: CollectionConfig = {
     update: isAdminOrEditor,
     delete: isAdmin,
   },
+  hooks: { afterChange: [refreshAfterChange], afterDelete: [refreshAfterDelete] },
   versions: { drafts: true, maxPerDoc: 20 },
   fields: [
     { name: 'title', type: 'text', required: true },
@@ -33,12 +37,33 @@ export const Solutions: CollectionConfig = {
       ],
     },
     { name: 'summary', type: 'textarea', required: true },
+    {
+      name: 'suits',
+      label: 'Who it suits',
+      type: 'text',
+      admin: { condition: isPackage },
+    },
+    {
+      name: 'contents',
+      label: 'What is in the package',
+      type: 'array',
+      labels: { singular: 'Item', plural: 'Items' },
+      admin: { condition: isPackage },
+      fields: [{ name: 'name', type: 'text', required: true }],
+    },
+    {
+      name: 'included',
+      label: 'Delivery and service included',
+      type: 'textarea',
+      admin: { condition: isPackage },
+    },
     { name: 'photo', type: 'upload', relationTo: 'media' },
     {
       name: 'equipment',
       label: 'Equipment by facility level',
       type: 'array',
       labels: { singular: 'Level', plural: 'Levels' },
+      admin: { condition: (data) => !isPackage(data) },
       fields: [
         {
           name: 'level',

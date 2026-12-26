@@ -63,5 +63,30 @@ export function productJsonLd(product: ProductInfo) {
   }
 }
 
+type ArticleInfo = {
+  title: string
+  summary: string
+  path: string
+  author: string
+  publishedOn: string
+  reviewedOn?: string | null
+  image?: string | null
+}
+
+export function articleJsonLd(article: ArticleInfo) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.summary,
+    url: absolute(article.path),
+    author: { '@type': 'Person', name: article.author },
+    publisher: { '@type': 'Organization', name: 'Biocare Health Systems Limited', url: siteUrl },
+    datePublished: article.publishedOn,
+    dateModified: article.reviewedOn || article.publishedOn,
+    ...(article.image ? { image: absolute(article.image) } : {}),
+  }
+}
+
 /** Safe to place inside a script tag, whatever text staff typed in. */
 export const serializeJsonLd = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c')

@@ -15,6 +15,7 @@ import { Products } from './collections/Products'
 import { Redirects } from './collections/Redirects'
 import { Solutions } from './collections/Solutions'
 import { Users } from './collections/Users'
+import { Company } from './globals/Company'
 import { Settings } from './globals/Settings'
 import { r2Storage } from './lib/storage/r2'
 
@@ -41,7 +42,7 @@ export default buildConfig({
     Redirects,
     Users,
   ],
-  globals: [Settings],
+  globals: [Company, Settings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(root, 'payload-types.ts') },

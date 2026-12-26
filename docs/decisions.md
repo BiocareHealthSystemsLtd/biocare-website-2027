@@ -122,3 +122,21 @@ Why: a missing key must never lose an enquiry. All three must be set before laun
 ### 2026-12-26: The quote list stays in the buyer's browser
 Decision: items collected for a quote are kept on the buyer's device until the form is sent.
 Why: no account or cookie notice is needed, and no personal details are stored there.
+
+## Phase 4
+
+### 2026-12-27: First texts live in `content/` and are loaded once
+Decision: `npm run content:load` copies the privacy policy, terms, packages and articles from
+`content/` into the admin. After that staff edit them in the admin; the loader skips anything that
+already exists.
+Why: the wording can be reviewed in the repo first, and running it again never undoes a staff edit.
+
+### 2026-12-27: Articles load as drafts without an author
+Decision: an article cannot be published until a named Biocare person is entered as its author.
+Why: the plan wants guides checked and signed by a real engineer.
+
+### 2026-12-27: Licences, team and clients are a settings page
+Decision: these lists sit under Settings in the admin, and an empty list does not show on the site.
+Clients can only be saved once permission is ticked.
+Why: only facts management can prove are published. Claims on the old site without proof, such as
+licences without a number and "exclusive supplier", were not carried over.

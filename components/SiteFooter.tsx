@@ -68,7 +68,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             <br />
             Sat {formatTime(settings.saturdayOpens)} to {formatTime(settings.saturdayCloses)}
             <br />
-            Closed on Sunday
+            Closed on Sunday and public holidays
           </p>
         </section>
       </Container>
