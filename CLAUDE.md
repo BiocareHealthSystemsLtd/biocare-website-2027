@@ -40,7 +40,9 @@ in 06-development-plan.md before starting work.
 - components/            site components (SpecTable, ProductCard, QuoteForm, StockBadge, TopBar...)
 - lib/enquiry/           message builder, Gmail sender, WhatsApp link, reference numbers (BHS-YYYY-NNNN)
 - lib/seo/               metadata helpers and JSON-LD builders
-- middleware.ts          redirects from the Redirects collection (301), www to apex
+- lib/redirects.ts       old addresses from the Redirects collection; used by app/products, app/blog,
+                         app/faq (301) and the catch-all page (308). www to apex is set in Vercel
+- lib/import/            reads and checks the product sheet
 - scripts/               product and redirect import scripts
 - docs/                  plan, admin guide, enquiry guide, runbooks, decisions
 
@@ -82,8 +84,8 @@ Any URL change needs a 301 in the Redirects collection in the same change.
 - Ask before adding a dependency, changing a URL pattern or touching production data.
 
 ## Current status
-Phase: 4 (content pages) built on branch phase-4-content, waiting for management to approve the
-wording. Phases 0 to 3 are live at https://biocare-website-2027.vercel.app; R2 not connected yet.
-Next: phase 5 (data and SEO migration). Update this line at the end of every phase.
+Phase: 5 (data and SEO migration) built on branch phase-5-migration, waiting for approval of the
+category list and for the filled product sheet. Phases 0 to 4 are live at
+https://biocare-website-2027.vercel.app; R2 not connected yet. Next: phase 6 (QA and speed). Update this line at the end of every phase.
 The owner reviews on Vercel, not localhost. The GitHub repo is public. All environments share one
 database for now, so migrations and test data affect the live site (see docs/decisions.md).

@@ -3,7 +3,7 @@ import { Container } from '@/components/Container'
 import { PageIntro } from '@/components/PageIntro'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { groupByDepartment } from '@/lib/catalogue/format'
-import { getCategories } from '@/lib/catalogue/queries'
+import { getListedCategories } from '@/lib/catalogue/queries'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 })
 
 export default async function ConsumablesPage() {
-  const ranges = await getCategories('consumables')
+  const ranges = await getListedCategories('consumables')
   return (
     <Container className="py-6 md:py-8">
       <PageIntro

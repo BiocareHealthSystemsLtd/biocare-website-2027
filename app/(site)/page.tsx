@@ -5,14 +5,16 @@ import { ArticleList } from '@/components/ArticleList'
 import { BuyingSteps } from '@/components/BuyingSteps'
 import { CategoryList } from '@/components/CategoryList'
 import { Container } from '@/components/Container'
+import { JsonLd } from '@/components/JsonLd'
 import { QuoteButton } from '@/components/QuoteButton'
 import { ShowroomDetails } from '@/components/ShowroomDetails'
 import { SolutionCard } from '@/components/SolutionCard'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { brandPath, groupByDepartment } from '@/lib/catalogue/format'
-import { getBrands, getCategories } from '@/lib/catalogue/queries'
+import { getBrands, getListedCategories } from '@/lib/catalogue/queries'
 import { getPosts, getSolutions } from '@/lib/content/queries'
 import { getSettings } from '@/lib/get-settings'
+import { businessJsonLd } from '@/lib/seo/json-ld'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
@@ -35,7 +37,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export default async function HomePage() {
   const [categories, solutions, brands, posts, settings] = await Promise.all([
-    getCategories('equipment'),
+    getListedCategories('equipment'),
     getSolutions(),
     getBrands(),
     getPosts(),
@@ -45,6 +47,7 @@ export default async function HomePage() {
 
   return (
     <Container className="flex flex-col gap-16 py-12 md:gap-24 md:py-16">
+      <JsonLd data={businessJsonLd(settings)} />
       <div>
         <h1 className="max-w-[22ch] text-h1 font-bold md:text-display">
           Laboratory, hospital and theatre equipment, installed and serviced by our own engineers

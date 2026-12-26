@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { whatsappLink } from '@/lib/enquiry/whatsapp'
 import { companyNav, legalNav, mainNav, type NavItem } from '@/lib/navigation'
 import { formatTime, telLink, type SiteSettings } from '@/lib/site-settings'
+import { CookieChoice } from './Analytics'
 import { Container } from './Container'
 
 const linkClass =
@@ -81,6 +82,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             {label}
           </Link>
         ))}
+        <CookieChoice className={linkClass} />
       </Container>
     </footer>
   )

@@ -34,6 +34,15 @@ export const getCategories = cache(async (type: Category['type']): Promise<Categ
   return docs
 })
 
+/** Categories with something to show, for menus and lists. Empty ones still have a page. */
+export const getListedCategories = cache(async (type: Category['type']): Promise<Category[]> => {
+  const categories = await getCategories(type)
+  if (type === 'consumables') return categories.filter(({ items }) => items?.length)
+  const products = await getAllProducts()
+  const used = new Set(products.map(({ category }) => loaded(category)?.id))
+  return categories.filter(({ id }) => used.has(id))
+})
+
 export const getCategory = cache(
   async (type: Category['type'], slug: string): Promise<Category | null> => {
     const payload = await connect()

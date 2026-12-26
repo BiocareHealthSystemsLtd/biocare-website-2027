@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { notFound } from 'next/navigation'
 
 import { Container } from '@/components/Container'
 import { PageIntro } from '@/components/PageIntro'
@@ -10,6 +9,7 @@ import { RichContent } from '@/components/RichContent'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { loaded, loadedList } from '@/lib/catalogue/format'
 import { getSolution, getSolutions } from '@/lib/content/queries'
+import { movedOrNotFound } from '@/lib/redirects'
 import { pageMetadata, shorten } from '@/lib/seo/metadata'
 import type { Media, Product, Solution } from '@/payload-types'
 
@@ -39,8 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function SolutionPage({ params }: Props) {
-  const solution = await getSolution((await params).slug)
-  if (!solution) notFound()
+  const { slug } = await params
+  const solution = await getSolution(slug)
+  if (!solution) return movedOrNotFound(`/solutions/${slug}`)
   const { title, summary, suits, contents, included, body } = solution
   const photo = loaded<Media>(solution.photo)
   const levels = (solution.equipment ?? [])

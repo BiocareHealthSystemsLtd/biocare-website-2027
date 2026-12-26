@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
 
 import { Container } from '@/components/Container'
 import { FilteredProducts } from '@/components/FilteredProducts'
@@ -8,6 +7,7 @@ import { ProductCard } from '@/components/ProductCard'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { categoryPath, loaded } from '@/lib/catalogue/format'
 import { getCategories, getCategory, getProductsInCategory } from '@/lib/catalogue/queries'
+import { movedOrNotFound } from '@/lib/redirects'
 import { pageMetadata, shorten } from '@/lib/seo/metadata'
 import type { Brand } from '@/payload-types'
 
@@ -37,8 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CategoryPage({ params }: Props) {
-  const category = await getCategory('equipment', (await params).category)
-  if (!category) notFound()
+  const { category: slug } = await params
+  const category = await getCategory('equipment', slug)
+  if (!category) return movedOrNotFound(`/equipment/${slug}`)
   const products = await getProductsInCategory(category.id)
 
   return (

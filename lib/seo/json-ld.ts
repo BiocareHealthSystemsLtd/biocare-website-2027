@@ -1,3 +1,4 @@
+import type { SiteSettings } from '@/lib/site-settings'
 import { siteUrl } from './metadata'
 
 export type Crumb = { label: string; href: string }
@@ -19,10 +20,10 @@ export function breadcrumbJsonLd(crumbs: Crumb[]) {
 
 type ProductInfo = {
   name: string
-  model: string
+  model?: string | null
   summary: string
   path: string
-  brand: string
+  brand?: string | null
   category: string
   images: string[]
   stockStatus: 'in-stock' | 'on-order' | 'discontinued'
@@ -42,11 +43,11 @@ export function productJsonLd(product: ProductInfo) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    model: product.model,
+    ...(product.model ? { model: product.model } : {}),
     description: product.summary,
     url: absolute(product.path),
     category: product.category,
-    brand: { '@type': 'Brand', name: product.brand },
+    ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
     ...(product.images.length ? { image: product.images.map(absolute) } : {}),
     // A price is only ever published when management has switched it on for this product.
     ...(showPrice && priceFrom
@@ -60,6 +61,44 @@ export function productJsonLd(product: ProductInfo) {
           },
         }
       : {}),
+  }
+}
+
+/** The company and its showroom, for Google's business panel and map results. */
+export function businessJsonLd(settings: SiteSettings) {
+  const international = (phone: string) => `+254${phone.replace(/\D/g, '').replace(/^0/, '')}`
+  const hours = (dayOfWeek: string[], opens: string, closes: string) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek,
+    opens,
+    closes,
+  })
+  return {
+    '@context': 'https://schema.org',
+    '@type': ['Organization', 'LocalBusiness'],
+    '@id': `/#business`,
+    name: 'Biocare Health Systems Limited',
+    url: siteUrl,
+    logo: absolute('/brand/biocare-logo.png'),
+    image: absolute('/brand/share.png'),
+    telephone: international(settings.salesPhone),
+    email: settings.email,
+    foundingDate: '2014',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: settings.address.replace(/,?\s*Nairobi$/, ''),
+      addressLocality: 'Nairobi',
+      addressCountry: 'KE',
+    },
+    areaServed: { '@type': 'Country', name: 'Kenya' },
+    openingHoursSpecification: [
+      hours(
+        ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        settings.weekdayOpens,
+        settings.weekdayCloses,
+      ),
+      hours(['Saturday'], settings.saturdayOpens, settings.saturdayCloses),
+    ],
   }
 }
 

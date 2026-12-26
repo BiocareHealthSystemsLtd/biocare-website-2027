@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { notFound } from 'next/navigation'
 
 import { Container } from '@/components/Container'
 import { PageIntro } from '@/components/PageIntro'
@@ -8,6 +7,7 @@ import { ProductGrid } from '@/components/ProductGrid'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { brandPath, loaded } from '@/lib/catalogue/format'
 import { getBrand, getBrands, getProductsByBrand } from '@/lib/catalogue/queries'
+import { movedOrNotFound } from '@/lib/redirects'
 import { pageMetadata, shorten } from '@/lib/seo/metadata'
 import type { Media } from '@/payload-types'
 
@@ -37,8 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BrandPage({ params }: Props) {
-  const brand = await getBrand((await params).brand)
-  if (!brand) notFound()
+  const { brand: slug } = await params
+  const brand = await getBrand(slug)
+  if (!brand) return movedOrNotFound(`/brands/${slug}`)
   const products = await getProductsByBrand(brand.id)
   const logo = loaded<Media>(brand.logo)
 

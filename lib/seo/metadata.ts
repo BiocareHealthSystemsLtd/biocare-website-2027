@@ -8,6 +8,11 @@ export const siteUrl = (
   (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000')
 ).replace(/\/$/, '')
 
+/** True only on the real domain. Everywhere else the site keeps itself out of Google. */
+export const isLaunched =
+  process.env.VERCEL_ENV === 'production' &&
+  new URL(siteUrl).hostname === 'biocarehealthsystems.co.ke'
+
 type PageSeo = { title: string; description: string; path: string; image?: string; noindex?: boolean }
 
 /** Title, description and canonical address for one public page. */
@@ -22,7 +27,7 @@ export function pageMetadata({ title, description, path, image, noindex }: PageS
       url: path,
       siteName: 'Biocare Health Systems',
       locale: 'en_KE',
-      ...(image ? { images: [image] } : {}),
+      images: [image ?? '/brand/share.png'],
     },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   }

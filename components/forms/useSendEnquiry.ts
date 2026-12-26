@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react'
 
+import { track } from '@/components/Analytics'
 import type { EnquiryReply } from '@/lib/enquiry/reply'
 import type { Enquiry } from '@/lib/enquiry/schema'
 
@@ -42,6 +43,7 @@ export function useSendEnquiry() {
     }
     token.current = ''
     setAttempt((number) => number + 1)
+    if (answer.ok) track('enquiry_sent', { enquiry_type: enquiry.type })
     setReply(answer)
     return answer.ok
   }

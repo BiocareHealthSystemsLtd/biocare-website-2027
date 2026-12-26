@@ -5,7 +5,7 @@ import { Container } from '@/components/Container'
 import { PageIntro } from '@/components/PageIntro'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { brandPath, groupByDepartment } from '@/lib/catalogue/format'
-import { getBrands, getCategories } from '@/lib/catalogue/queries'
+import { getBrands, getListedCategories } from '@/lib/catalogue/queries'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 })
 
 export default async function EquipmentPage() {
-  const [categories, brands] = await Promise.all([getCategories('equipment'), getBrands()])
+  const [categories, brands] = await Promise.all([getListedCategories('equipment'), getBrands()])
   return (
     <Container className="py-6 md:py-8">
       <PageIntro
