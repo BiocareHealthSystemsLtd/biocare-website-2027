@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { isAdminOrEditor } from '@/lib/access'
+import { refreshAfterChange, refreshAfterDelete } from './hooks/refresh-site'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -12,6 +13,7 @@ export const Media: CollectionConfig = {
     update: isAdminOrEditor,
     delete: isAdminOrEditor,
   },
+  hooks: { afterChange: [refreshAfterChange], afterDelete: [refreshAfterDelete] },
   upload: {
     staticDir: 'media',
     mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'application/pdf'],

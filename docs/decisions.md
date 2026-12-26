@@ -85,3 +85,24 @@ and answers enquiries needs the admin role or a second account.
 ### 2026-12-26: Search box and Equipment menu panel move to phase 2
 Decision: the header has plain links for now.
 Why: both need categories, products and the search page, which phase 2 builds.
+
+## Phase 2
+
+### 2026-12-26: Category pages filter in the browser
+Decision: a category page contains all its products, and the filters hide the ones that do not match.
+Why: the page is prepared in advance, so it opens at once and reads fully without JavaScript.
+Revisit: if one category passes about 150 products.
+
+### 2026-12-26: Any catalogue change refreshes the whole site
+Decision: publishing a product, category, brand or photo rebuilds each page on its next visit, not
+only that product's page. Pages also refresh every five minutes.
+Why: names and categories appear in the menu and on each other's pages, so nothing goes stale.
+
+### 2026-12-26: No offer data for Google on quote-only products
+Decision: a product without a public price has no price or offer in its structured data.
+Why: showing Google a price we do not show buyers breaks its rules and our own. The effect is that
+Google can read the product but will not show it as a rich result until a "from" price is public.
+
+### 2026-12-26: Site code runs in Frankfurt
+Decision: Vercel functions run in Frankfurt (`fra1` in `vercel.json`), not the default in the US.
+Why: the Neon database is in Frankfurt, and it is closer to Kenya.

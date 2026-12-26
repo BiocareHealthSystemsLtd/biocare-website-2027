@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin, isAdminOrEditor } from '@/lib/access'
 import { seoField } from './fields/seo'
 import { slugField } from './fields/slug'
+import { refreshAfterChange, refreshAfterDelete } from './hooks/refresh-site'
 
 export const Brands: CollectionConfig = {
   slug: 'brands',
@@ -12,6 +13,7 @@ export const Brands: CollectionConfig = {
     defaultColumns: ['name', 'authorised', 'slug'],
   },
   access: { read: anyone, create: isAdminOrEditor, update: isAdminOrEditor, delete: isAdmin },
+  hooks: { afterChange: [refreshAfterChange], afterDelete: [refreshAfterDelete] },
   fields: [
     { name: 'name', type: 'text', required: true },
     {

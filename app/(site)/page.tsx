@@ -1,5 +1,7 @@
+import { CategoryList } from '@/components/CategoryList'
 import { Container } from '@/components/Container'
-import { SpecTable } from '@/components/SpecTable'
+import { groupByDepartment } from '@/lib/catalogue/format'
+import { getCategories } from '@/lib/catalogue/queries'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
@@ -9,17 +11,14 @@ export const metadata = pageMetadata({
   path: '/',
 })
 
-export default function HomePage() {
+export default async function HomePage() {
+  const categories = await getCategories('equipment')
   return (
     <Container className="flex flex-col gap-12 py-12 md:py-16">
       <h1 className="max-w-[22ch] text-h1 font-bold md:text-display">
         Laboratory, hospital and theatre equipment, installed and serviced by our own engineers
       </h1>
-      <SpecTable
-        title="Specifications: Dymind DH36"
-        rows={[{ label: 'Throughput', value: '60 samples per hour' }]}
-        signOff="Sample row to check the design. Not yet signed off by a Biocare engineer."
-      />
+      {categories.length > 0 && <CategoryList groups={groupByDepartment(categories)} />}
     </Container>
   )
 }

@@ -1,15 +1,36 @@
 import type { Metadata } from 'next'
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+// Vercel provides the production address by itself; NEXT_PUBLIC_SITE_URL overrides it at launch.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
-type PageSeo = { title: string; description: string; path: string }
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000')
+).replace(/\/$/, '')
+
+type PageSeo = { title: string; description: string; path: string; image?: string; noindex?: boolean }
 
 /** Title, description and canonical address for one public page. */
-export function pageMetadata({ title, description, path }: PageSeo): Metadata {
+export function pageMetadata({ title, description, path, image, noindex }: PageSeo): Metadata {
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path, siteName: 'Biocare Health Systems', locale: 'en_KE' },
+    openGraph: {
+      title,
+      description,
+      url: path,
+      siteName: 'Biocare Health Systems',
+      locale: 'en_KE',
+      ...(image ? { images: [image] } : {}),
+    },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
   }
+}
+
+/** Cuts text at a word so Google shows a whole sentence fragment, not half a word. */
+export function shorten(text: string, max = 160): string {
+  const clean = text.replace(/\s+/g, ' ').trim()
+  if (clean.length <= max) return clean
+  return `${clean.slice(0, clean.lastIndexOf(' ', max - 1)).replace(/[,.;:]$/, '')}…`
 }
