@@ -5,8 +5,17 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 
+import { Brands } from './collections/Brands'
+import { Categories } from './collections/Categories'
+import { Enquiries } from './collections/Enquiries'
 import { Media } from './collections/Media'
+import { Pages } from './collections/Pages'
+import { Posts } from './collections/Posts'
+import { Products } from './collections/Products'
+import { Redirects } from './collections/Redirects'
+import { Solutions } from './collections/Solutions'
 import { Users } from './collections/Users'
+import { Settings } from './globals/Settings'
 import { r2Storage } from './lib/storage/r2'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
@@ -20,7 +29,19 @@ export default buildConfig({
     },
     meta: { titleSuffix: ' | Biocare admin' },
   },
-  collections: [Users, Media],
+  collections: [
+    Products,
+    Categories,
+    Brands,
+    Solutions,
+    Posts,
+    Pages,
+    Media,
+    Enquiries,
+    Redirects,
+    Users,
+  ],
+  globals: [Settings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(root, 'payload-types.ts') },

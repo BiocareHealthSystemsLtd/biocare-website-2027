@@ -1,4 +1,7 @@
 import { whatsappLink } from '@/lib/enquiry/whatsapp'
+import { telLink, type SiteSettings } from '@/lib/site-settings'
+import { Container } from './Container'
+import { OpeningStatus } from './OpeningStatus'
 
 const linkClass =
   'inline-flex min-h-11 items-center gap-2 whitespace-nowrap hover:underline focus-visible:outline-white!'
@@ -13,16 +16,17 @@ const iconProps = {
   className: 'shrink-0 stroke-sky',
 } as const
 
-export function TopBar() {
+export function TopBar({ settings }: { settings: SiteSettings }) {
+  const { weekdayOpens, weekdayCloses, saturdayOpens, saturdayCloses } = settings
   return (
     <div className="bg-indigo text-label text-white">
-      <div className="mx-auto flex max-w-[1280px] items-center gap-x-6 px-4 md:px-8">
-        <a href="tel:+254723835776" className={linkClass}>
+      <Container className="flex items-center gap-x-6">
+        <a href={telLink(settings.salesPhone)} className={linkClass}>
           <svg {...iconProps}>
             <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
           </svg>
           <span>
-            Sales <span className="tabular font-semibold">0723 835776</span>
+            Sales <span className="tabular font-semibold">{settings.salesPhone}</span>
           </span>
         </a>
         <a href={whatsappLink('Hello Biocare, I have a question.')} className={linkClass}>
@@ -31,10 +35,10 @@ export function TopBar() {
           </svg>
           WhatsApp us
         </a>
-        <p className="ml-auto hidden lg:block">
-          Ngara showroom: Mon to Fri 8:00 to 5:00, Sat 9:00 to 1:00
+        <p className="ml-auto hidden md:block">
+          <OpeningStatus hours={{ weekdayOpens, weekdayCloses, saturdayOpens, saturdayCloses }} />
         </p>
-      </div>
+      </Container>
     </div>
   )
 }

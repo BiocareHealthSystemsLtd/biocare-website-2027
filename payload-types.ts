@@ -67,8 +67,16 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    products: Product;
+    categories: Category;
+    brands: Brand;
+    solutions: Solution;
+    posts: Post;
+    pages: Page;
     media: Media;
+    enquiries: Enquiry;
+    redirects: Redirect;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,8 +84,16 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
+    categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    brands: BrandsSelect<false> | BrandsSelect<true>;
+    solutions: SolutionsSelect<false> | SolutionsSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
+    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -87,8 +103,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    settings: Setting;
+  };
+  globalsSelect: {
+    settings: SettingsSelect<false> | SettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -116,6 +136,410 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  /**
+   * Brand and model, for example "Dymind DH36".
+   */
+  name: string;
+  brand: number | Brand;
+  model: string;
+  category: number | Category;
+  /**
+   * For example "3-part auto hematology analyzer".
+   */
+  productType?: string | null;
+  /**
+   * Who it is for and the one thing that sets it apart. Facts, not adjectives.
+   */
+  summary: string;
+  /**
+   * Front view first, at least 1600 px wide.
+   */
+  photos?: (number | Media)[] | null;
+  brochure?: (number | null) | Media;
+  /**
+   * Up to three. They show on the product card.
+   */
+  keySpecs?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Copy from the manufacturer datasheet. The table appears on the site only after an engineer signs it off.
+   */
+  specGroups?:
+    | {
+        /**
+         * Performance, Operation or Biocare service.
+         */
+        title: string;
+        rows?:
+          | {
+              label: string;
+              value: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Engineers only. Your name and the date fill in when you save. If someone else changes the specs later, the sign-off is removed.
+   */
+  specsChecked?: boolean | null;
+  specCheckedBy?: string | null;
+  specCheckedOn?: string | null;
+  stockStatus: 'in-stock' | 'on-order' | 'discontinued';
+  /**
+   * For example "3 to 4 weeks".
+   */
+  leadTime?: string | null;
+  replacement?: (number | null) | Product;
+  /**
+   * Leave off unless management has approved a public price.
+   */
+  showPrice?: boolean | null;
+  priceFrom?: number | null;
+  /**
+   * Facility types and test volumes this suits.
+   */
+  bestFor?: string | null;
+  included?: string | null;
+  /**
+   * For example "12 months, parts and labour".
+   */
+  warranty?: string | null;
+  installation?: string | null;
+  reagents?: (number | Category)[] | null;
+  relatedProducts?: (number | Product)[] | null;
+  seo?: {
+    /**
+     * Shown as the blue link in Google, for example "Dymind DH36 Hematology Analyzer in Kenya | Biocare". Must be different on every page.
+     */
+    title?: string | null;
+    /**
+     * One or two plain sentences shown under the title in Google.
+     */
+    description?: string | null;
+    image?: (number | null) | Media;
+  };
+  /**
+   * Made from the name if left empty. Do not change it once the page is live; ask IT, because the old address needs a redirect.
+   */
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brands".
+ */
+export interface Brand {
+  id: number;
+  name: string;
+  /**
+   * Tick only if we hold the authorisation letter and may say so.
+   */
+  authorised?: boolean | null;
+  logo?: (number | null) | Media;
+  intro?: string | null;
+  seo?: {
+    /**
+     * Shown as the blue link in Google, for example "Dymind DH36 Hematology Analyzer in Kenya | Biocare". Must be different on every page.
+     */
+    title?: string | null;
+    /**
+     * One or two plain sentences shown under the title in Google.
+     */
+    description?: string | null;
+    image?: (number | null) | Media;
+  };
+  /**
+   * Made from the name if left empty. Do not change it once the page is live; ask IT, because the old address needs a redirect.
+   */
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Name the model and the view, for example "Dymind DH36, front view".
+   */
+  alt: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Equipment categories, and ranges of consumables such as hematology reagents.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  title: string;
+  type: 'equipment' | 'consumables';
+  department?: ('laboratory' | 'imaging' | 'theatre-icu' | 'maternity' | 'furniture' | 'dental') | null;
+  /**
+   * One or two sentences shown under the title.
+   */
+  intro?: string | null;
+  photo?: (number | null) | Media;
+  items?:
+    | {
+        name: string;
+        code?: string | null;
+        packSize?: string | null;
+        compatibleWith?: (number | Product)[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  seo?: {
+    /**
+     * Shown as the blue link in Google, for example "Dymind DH36 Hematology Analyzer in Kenya | Biocare". Must be different on every page.
+     */
+    title?: string | null;
+    /**
+     * One or two plain sentences shown under the title in Google.
+     */
+    description?: string | null;
+    image?: (number | null) | Media;
+  };
+  /**
+   * Made from the name if left empty. Do not change it once the page is live; ask IT, because the old address needs a redirect.
+   */
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Departments, facility types and ready-made packages.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "solutions".
+ */
+export interface Solution {
+  id: number;
+  title: string;
+  type: 'department' | 'facility' | 'package';
+  summary: string;
+  photo?: (number | null) | Media;
+  equipment?:
+    | {
+        level: 'level-2' | 'level-3' | 'level-4' | 'level-5';
+        products?: (number | Product)[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  seo?: {
+    /**
+     * Shown as the blue link in Google, for example "Dymind DH36 Hematology Analyzer in Kenya | Biocare". Must be different on every page.
+     */
+    title?: string | null;
+    /**
+     * One or two plain sentences shown under the title in Google.
+     */
+    description?: string | null;
+    image?: (number | null) | Media;
+  };
+  /**
+   * Made from the name if left empty. Do not change it once the page is live; ask IT, because the old address needs a redirect.
+   */
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  /**
+   * One question a buyer actually asks.
+   */
+  title: string;
+  summary: string;
+  /**
+   * A named Biocare engineer or specialist.
+   */
+  author: string;
+  publishedOn: string;
+  reviewedOn?: string | null;
+  photo?: (number | null) | Media;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  relatedProducts?: (number | Product)[] | null;
+  seo?: {
+    /**
+     * Shown as the blue link in Google, for example "Dymind DH36 Hematology Analyzer in Kenya | Biocare". Must be different on every page.
+     */
+    title?: string | null;
+    /**
+     * One or two plain sentences shown under the title in Google.
+     */
+    description?: string | null;
+    image?: (number | null) | Media;
+  };
+  /**
+   * Made from the name if left empty. Do not change it once the page is live; ask IT, because the old address needs a redirect.
+   */
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Text pages such as the privacy policy and terms.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  seo?: {
+    /**
+     * Shown as the blue link in Google, for example "Dymind DH36 Hematology Analyzer in Kenya | Biocare". Must be different on every page.
+     */
+    title?: string | null;
+    /**
+     * One or two plain sentences shown under the title in Google.
+     */
+    description?: string | null;
+    image?: (number | null) | Media;
+  };
+  /**
+   * Made from the name if left empty. Do not change it once the page is live; ask IT, because the old address needs a redirect.
+   */
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Website enquiries arrive here by themselves. Add WhatsApp chats and calls by hand.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries".
+ */
+export interface Enquiry {
+  id: number;
+  status: 'new' | 'contacted' | 'quoted' | 'won' | 'lost';
+  type: 'quote' | 'service';
+  source: 'form' | 'whatsapp' | 'phone';
+  name: string;
+  phone: string;
+  email?: string | null;
+  facility?: string | null;
+  county?: string | null;
+  items?:
+    | {
+        name: string;
+        quantity?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  urgency?: ('down' | 'errors' | 'routine') | null;
+  message?: string | null;
+  notes?: string | null;
+  /**
+   * Filled in for website enquiries once the quote form is live.
+   */
+  reference?: string | null;
+  page?: string | null;
+  consent?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Sends an old address permanently (301) to its new page. Starts working when the old site is migrated in phase 5.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects".
+ */
+export interface Redirect {
+  id: number;
+  /**
+   * For example /products?product=dymind-dh36
+   */
+  from: string;
+  /**
+   * For example /equipment/hematology-analyzers/dymind-dh36
+   */
+  to: string;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -147,30 +571,6 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  /**
-   * Name the model and the view, for example "Dymind DH36, front view".
-   */
-  alt: string;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -194,12 +594,44 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'products';
+        value: number | Product;
+      } | null)
+    | ({
+        relationTo: 'categories';
+        value: number | Category;
+      } | null)
+    | ({
+        relationTo: 'brands';
+        value: number | Brand;
+      } | null)
+    | ({
+        relationTo: 'solutions';
+        value: number | Solution;
+      } | null)
+    | ({
+        relationTo: 'posts';
+        value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'enquiries';
+        value: number | Enquiry;
+      } | null)
+    | ({
+        relationTo: 'redirects';
+        value: number | Redirect;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -245,6 +677,247 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  name?: T;
+  brand?: T;
+  model?: T;
+  category?: T;
+  productType?: T;
+  summary?: T;
+  photos?: T;
+  brochure?: T;
+  keySpecs?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  specGroups?:
+    | T
+    | {
+        title?: T;
+        rows?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  specsChecked?: T;
+  specCheckedBy?: T;
+  specCheckedOn?: T;
+  stockStatus?: T;
+  leadTime?: T;
+  replacement?: T;
+  showPrice?: T;
+  priceFrom?: T;
+  bestFor?: T;
+  included?: T;
+  warranty?: T;
+  installation?: T;
+  reagents?: T;
+  relatedProducts?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories_select".
+ */
+export interface CategoriesSelect<T extends boolean = true> {
+  title?: T;
+  type?: T;
+  department?: T;
+  intro?: T;
+  photo?: T;
+  items?:
+    | T
+    | {
+        name?: T;
+        code?: T;
+        packSize?: T;
+        compatibleWith?: T;
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brands_select".
+ */
+export interface BrandsSelect<T extends boolean = true> {
+  name?: T;
+  authorised?: T;
+  logo?: T;
+  intro?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "solutions_select".
+ */
+export interface SolutionsSelect<T extends boolean = true> {
+  title?: T;
+  type?: T;
+  summary?: T;
+  photo?: T;
+  equipment?:
+    | T
+    | {
+        level?: T;
+        products?: T;
+        id?: T;
+      };
+  body?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  summary?: T;
+  author?: T;
+  publishedOn?: T;
+  reviewedOn?: T;
+  photo?: T;
+  body?: T;
+  relatedProducts?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  body?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries_select".
+ */
+export interface EnquiriesSelect<T extends boolean = true> {
+  status?: T;
+  type?: T;
+  source?: T;
+  name?: T;
+  phone?: T;
+  email?: T;
+  facility?: T;
+  county?: T;
+  items?:
+    | T
+    | {
+        name?: T;
+        quantity?: T;
+        id?: T;
+      };
+  urgency?: T;
+  message?: T;
+  notes?: T;
+  reference?: T;
+  page?: T;
+  consent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects_select".
+ */
+export interface RedirectsSelect<T extends boolean = true> {
+  from?: T;
+  to?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -267,26 +940,6 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  prefix?: T;
-  _objectKey?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -327,6 +980,42 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Shown in the top bar and footer of every page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings".
+ */
+export interface Setting {
+  id: number;
+  salesPhone: string;
+  officePhone: string;
+  email: string;
+  address: string;
+  weekdayOpens: string;
+  weekdayCloses: string;
+  saturdayOpens: string;
+  saturdayCloses: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings_select".
+ */
+export interface SettingsSelect<T extends boolean = true> {
+  salesPhone?: T;
+  officePhone?: T;
+  email?: T;
+  address?: T;
+  weekdayOpens?: T;
+  weekdayCloses?: T;
+  saturdayOpens?: T;
+  saturdayCloses?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
