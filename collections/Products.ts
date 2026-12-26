@@ -12,6 +12,7 @@ import {
 import { resolveSignOff } from '@/lib/catalogue/sign-off'
 import { seoField } from './fields/seo'
 import { slugField } from './fields/slug'
+import { refreshAfterChange, refreshAfterDelete } from './hooks/refresh-site'
 
 // Engineers open products to correct and sign specs; every other field is for editors.
 const editorsOnly = { create: isAdminOrEditorField, update: isAdminOrEditorField }
@@ -32,6 +33,8 @@ export const Products: CollectionConfig = {
   },
   versions: { drafts: true, maxPerDoc: 20 },
   hooks: {
+    afterChange: [refreshAfterChange],
+    afterDelete: [refreshAfterDelete],
     beforeChange: [
       ({ data, originalDoc, req }) => {
         if (

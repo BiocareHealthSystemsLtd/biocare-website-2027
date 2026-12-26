@@ -5,11 +5,13 @@ import { usePathname } from 'next/navigation'
 import { useRef } from 'react'
 
 import { companyNav, mainNav } from '@/lib/navigation'
+import { EquipmentMenu, type MenuGroup } from './EquipmentMenu'
+import { SearchForm } from './SearchForm'
 
 const isCurrent = (pathname: string, href: string) =>
   pathname === href || pathname.startsWith(`${href}/`)
 
-export function DesktopNav() {
+export function DesktopNav({ equipment }: { equipment: MenuGroup[] }) {
   const pathname = usePathname()
   return (
     <nav aria-label="Main" className="hidden lg:block">
@@ -17,7 +19,7 @@ export function DesktopNav() {
         {mainNav.map(({ label, href }) => {
           const current = isCurrent(pathname, href)
           return (
-            <li key={href}>
+            <li key={href} className="flex">
               <Link
                 href={href}
                 aria-current={current ? 'page' : undefined}
@@ -27,6 +29,9 @@ export function DesktopNav() {
               >
                 {label}
               </Link>
+              {href === '/equipment' && equipment.length > 0 && (
+                <EquipmentMenu groups={equipment} />
+              )}
             </li>
           )
         })}
@@ -74,6 +79,7 @@ export function PhoneNav() {
         aria-label="Main"
         className="absolute inset-x-0 top-full max-h-[70vh] overflow-y-auto border-b border-rule bg-white px-4 py-2 shadow-menu md:px-8"
       >
+        <SearchForm className="my-2" />
         <ul>
           {phoneLinks.map(({ label, href }) => (
             <li key={href} className="border-b border-rule last:border-b-0">

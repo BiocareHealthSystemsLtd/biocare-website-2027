@@ -9,6 +9,9 @@ import { getSettings } from '@/lib/get-settings'
 import { siteUrl } from '@/lib/seo/metadata'
 import '../globals.css'
 
+// Edits in the admin show at once; this also picks up edits made on another Vercel address.
+export const revalidate = 300
+
 // Variable font: the width axis gives the 87.5 semi-condensed cut set in globals.css.
 const archivo = Archivo({
   subsets: ['latin'],

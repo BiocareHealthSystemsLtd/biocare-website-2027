@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin, isAdminOrEditor } from '@/lib/access'
 import { seoField } from './fields/seo'
 import { slugField } from './fields/slug'
+import { refreshAfterChange, refreshAfterDelete } from './hooks/refresh-site'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
@@ -13,6 +14,7 @@ export const Categories: CollectionConfig = {
     description: 'Equipment categories, and ranges of consumables such as hematology reagents.',
   },
   access: { read: anyone, create: isAdminOrEditor, update: isAdminOrEditor, delete: isAdmin },
+  hooks: { afterChange: [refreshAfterChange], afterDelete: [refreshAfterDelete] },
   fields: [
     { name: 'title', type: 'text', required: true },
     {
