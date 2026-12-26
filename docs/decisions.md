@@ -49,6 +49,18 @@ Revisit: ESLint 9 no longer gets updates, so check at each phase whether version
 Decision: Payload's automatic schema push is off, including on a developer's PC.
 Why: what is tested on the Neon dev branch is then exactly what runs on production.
 
+### 2026-12-26: Review on Vercel, with one shared database for now
+Decision: work is pushed to GitHub and reviewed on the Vercel address, not on localhost. Local,
+Preview and Production share one Neon database, and each Vercel build runs the migrations
+(`vercel.json`).
+Why: simpler while there is no real product data.
+Revisit: before real products or enquiries go in. From then on a test or a branch's migration would
+change live data, so Production needs its own database.
+
+### 2026-12-26: Public GitHub repo
+Decision: the repo is public, not private as planned.
+Why: owner's choice. No secret may ever be committed; the planning files are publicly readable.
+
 ### 2026-12-26: Site hidden from Google until launch
 Decision: public pages carry `noindex`, set in `app/(site)/layout.tsx`.
 Why: the unfinished site will be reachable on a Vercel address. Remove it on launch day.
