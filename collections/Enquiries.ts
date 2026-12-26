@@ -1,21 +1,37 @@
 import type { CollectionConfig } from 'payload'
 
 import { isAdmin, isAdminOrSales } from '@/lib/access'
+import { nextReference } from '@/lib/enquiry/reference'
+import { urgencies } from '@/lib/enquiry/schema'
+
+const isQuote = (data: { type?: string } | undefined) => data?.type !== 'service'
+const isService = (data: { type?: string } | undefined) => data?.type === 'service'
 
 // Holds buyers' contact details, so only admins and sales can open it.
 export const Enquiries: CollectionConfig = {
   slug: 'enquiries',
   admin: {
     group: 'Sales',
-    useAsTitle: 'name',
-    defaultColumns: ['reference', 'name', 'facility', 'type', 'status', 'createdAt'],
+    useAsTitle: 'reference',
+    defaultColumns: ['reference', 'name', 'facility', 'type', 'urgency', 'status', 'createdAt'],
+    listSearchableFields: ['reference', 'name', 'facility', 'phone'],
     description: 'Website enquiries arrive here by themselves. Add WhatsApp chats and calls by hand.',
   },
+  defaultSort: '-createdAt',
   access: {
     read: isAdminOrSales,
     create: isAdminOrSales,
     update: isAdminOrSales,
     delete: isAdmin,
+  },
+  hooks: {
+    beforeChange: [
+      async ({ data, operation, originalDoc, req }) => ({
+        ...data,
+        reference:
+          operation === 'create' ? await nextReference(req.payload) : originalDoc?.reference,
+      }),
+    ],
   },
   fields: [
     {
@@ -71,11 +87,13 @@ export const Enquiries: CollectionConfig = {
       fields: [
         { name: 'facility', type: 'text' },
         { name: 'county', type: 'text' },
+        { name: 'role', type: 'text' },
       ],
     },
     {
       name: 'items',
       type: 'array',
+      admin: { condition: isQuote },
       fields: [
         {
           type: 'row',
@@ -87,13 +105,25 @@ export const Enquiries: CollectionConfig = {
       ],
     },
     {
-      name: 'urgency',
-      type: 'select',
-      admin: { condition: (data) => data?.type === 'service' },
-      options: [
-        { label: 'Machine down', value: 'down' },
-        { label: 'Working with errors', value: 'errors' },
-        { label: 'Routine maintenance', value: 'routine' },
+      type: 'row',
+      admin: { condition: isQuote },
+      fields: [
+        { name: 'timeline', label: 'When needed', type: 'text' },
+        { name: 'budget', type: 'text' },
+        { name: 'tenderReference', type: 'text' },
+      ],
+    },
+    {
+      type: 'row',
+      admin: { condition: isService },
+      fields: [
+        { name: 'machine', type: 'text' },
+        { name: 'serialNumber', type: 'text' },
+        {
+          name: 'urgency',
+          type: 'select',
+          options: urgencies.map(({ value, label }) => ({ value, label })),
+        },
       ],
     },
     { name: 'message', type: 'textarea' },
@@ -105,8 +135,19 @@ export const Enquiries: CollectionConfig = {
       admin: {
         position: 'sidebar',
         readOnly: true,
-        description: 'Filled in for website enquiries once the quote form is live.',
+        description: 'Filled in when the enquiry is saved. Quote it in every reply.',
       },
+    },
+    {
+      name: 'emailStatus',
+      label: 'Email to sales',
+      type: 'select',
+      options: [
+        { label: 'Sent', value: 'sent' },
+        { label: 'Failed: reply from here and tell IT', value: 'failed' },
+        { label: 'Gmail not set up yet', value: 'not-set-up' },
+      ],
+      admin: { position: 'sidebar', readOnly: true },
     },
     { name: 'page', label: 'Sent from page', type: 'text', admin: { position: 'sidebar', readOnly: true } },
     {

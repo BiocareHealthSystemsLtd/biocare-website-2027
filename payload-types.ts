@@ -503,6 +503,7 @@ export interface Enquiry {
   email?: string | null;
   facility?: string | null;
   county?: string | null;
+  role?: string | null;
   items?:
     | {
         name: string;
@@ -510,13 +511,19 @@ export interface Enquiry {
         id?: string | null;
       }[]
     | null;
+  timeline?: string | null;
+  budget?: string | null;
+  tenderReference?: string | null;
+  machine?: string | null;
+  serialNumber?: string | null;
   urgency?: ('down' | 'errors' | 'routine') | null;
   message?: string | null;
   notes?: string | null;
   /**
-   * Filled in for website enquiries once the quote form is live.
+   * Filled in when the enquiry is saved. Quote it in every reply.
    */
   reference?: string | null;
+  emailStatus?: ('sent' | 'failed' | 'not-set-up') | null;
   page?: string | null;
   consent?: boolean | null;
   updatedAt: string;
@@ -890,6 +897,7 @@ export interface EnquiriesSelect<T extends boolean = true> {
   email?: T;
   facility?: T;
   county?: T;
+  role?: T;
   items?:
     | T
     | {
@@ -897,10 +905,16 @@ export interface EnquiriesSelect<T extends boolean = true> {
         quantity?: T;
         id?: T;
       };
+  timeline?: T;
+  budget?: T;
+  tenderReference?: T;
+  machine?: T;
+  serialNumber?: T;
   urgency?: T;
   message?: T;
   notes?: T;
   reference?: T;
+  emailStatus?: T;
   page?: T;
   consent?: T;
   updatedAt?: T;

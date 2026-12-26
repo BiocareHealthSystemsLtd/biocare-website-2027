@@ -106,3 +106,19 @@ Google can read the product but will not show it as a rich result until a "from"
 ### 2026-12-26: Site code runs in Frankfurt
 Decision: Vercel functions run in Frankfurt (`fra1` in `vercel.json`), not the default in the US.
 Why: the Neon database is in Frankfurt, and it is closer to Kenya.
+
+## Phase 3
+
+### 2026-12-26: The database counts reference numbers
+Decision: a small table, `enquiry_counters`, holds the last number used each year. It was added by
+hand to the enquiry migration because Payload does not manage it.
+Why: two enquiries sent at the same moment can never get the same number.
+
+### 2026-12-26: Spam checks and email switch on when their keys are set
+Decision: without Gmail, Turnstile or Upstash keys the forms still save the enquiry and offer
+WhatsApp. The admin shows "Gmail not set up yet" on those enquiries.
+Why: a missing key must never lose an enquiry. All three must be set before launch.
+
+### 2026-12-26: The quote list stays in the buyer's browser
+Decision: items collected for a quote are kept on the buyer's device until the form is sent.
+Why: no account or cookie notice is needed, and no personal details are stored there.

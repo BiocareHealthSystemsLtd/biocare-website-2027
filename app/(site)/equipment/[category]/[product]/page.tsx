@@ -8,6 +8,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { ProductGrid } from '@/components/ProductGrid'
 import { ProductPhotos } from '@/components/ProductPhotos'
 import { QuoteButton } from '@/components/QuoteButton'
+import { AddToQuoteList } from '@/components/QuoteList'
 import { SpecTable } from '@/components/SpecTable'
 import { StockBadge } from '@/components/StockBadge'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
@@ -131,10 +132,19 @@ export default async function ProductPage({ params }: Props) {
           <p className="max-w-[65ch]">{product.summary}</p>
           {price ? <p className="font-display text-h3 font-semibold">{price}</p> : null}
           <div className="flex w-full flex-col gap-3 sm:flex-row">
-            <QuoteButton item={`${product.name} (${siteUrl}${path})`} className="px-6" />
+            <QuoteButton item={product.name} className="px-6" />
             <WhatsAppButton
               message={`Hello Biocare, I am asking about the ${product.name}: ${siteUrl}${path}`}
             />
+          </div>
+          <div>
+            <AddToQuoteList name={product.name} />
+            <Link
+              href={`/service?machine=${encodeURIComponent(product.name)}`}
+              className={`inline-flex min-h-11 items-center ${linkClass}`}
+            >
+              Own this machine? Request a service visit
+            </Link>
           </div>
         </div>
       </div>
