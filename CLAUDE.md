@@ -28,6 +28,7 @@ in 06-development-plan.md before starting work.
 - npm test               Vitest unit tests
 - npm run test:e2e       Playwright end-to-end tests
 - npm run payload migrate         run database migrations
+- npm run content:load   first texts from content/ into the admin (skips what exists)
 - npm run import:products -- data/products.csv   import or update products from the sheet
 - npm run import:redirects -- docs/redirects.csv load the redirect map
 
@@ -81,8 +82,8 @@ Any URL change needs a 301 in the Redirects collection in the same change.
 - Ask before adding a dependency, changing a URL pattern or touching production data.
 
 ## Current status
-Phase: 3 (enquiries) built on branch phase-3-enquiries, waiting for the Gmail, Turnstile and Upstash
-keys and for review. Phases 0 to 2 are merged to main (https://biocare-website-2027.vercel.app);
-R2 not connected yet. Next: phase 4 (content pages). Update this line at the end of every phase.
+Phase: 4 (content pages) built on branch phase-4-content, waiting for management to approve the
+wording. Phases 0 to 3 are live at https://biocare-website-2027.vercel.app; R2 not connected yet.
+Next: phase 5 (data and SEO migration). Update this line at the end of every phase.
 The owner reviews on Vercel, not localhost. The GitHub repo is public. All environments share one
 database for now, so migrations and test data affect the live site (see docs/decisions.md).

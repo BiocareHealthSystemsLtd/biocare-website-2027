@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { isAdmin, isAdminOrEditor, staffOrPublished } from '@/lib/access'
 import { seoField } from './fields/seo'
 import { slugField } from './fields/slug'
+import { refreshAfterChange, refreshAfterDelete } from './hooks/refresh-site'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -18,6 +19,7 @@ export const Pages: CollectionConfig = {
     update: isAdminOrEditor,
     delete: isAdmin,
   },
+  hooks: { afterChange: [refreshAfterChange], afterDelete: [refreshAfterDelete] },
   versions: { drafts: true, maxPerDoc: 20 },
   fields: [
     { name: 'title', type: 'text', required: true },

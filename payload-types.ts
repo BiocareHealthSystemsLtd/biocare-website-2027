@@ -104,9 +104,11 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    company: Company;
     settings: Setting;
   };
   globalsSelect: {
+    company: CompanySelect<false> | CompanySelect<true>;
     settings: SettingsSelect<false> | SettingsSelect<true>;
   };
   locale: null;
@@ -349,6 +351,14 @@ export interface Solution {
   title: string;
   type: 'department' | 'facility' | 'package';
   summary: string;
+  suits?: string | null;
+  contents?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  included?: string | null;
   photo?: (number | null) | Media;
   equipment?:
     | {
@@ -799,6 +809,14 @@ export interface SolutionsSelect<T extends boolean = true> {
   title?: T;
   type?: T;
   summary?: T;
+  suits?: T;
+  contents?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  included?: T;
   photo?: T;
   equipment?:
     | T
@@ -996,6 +1014,49 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Shown on the About page. A part left empty does not appear on the site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "company".
+ */
+export interface Company {
+  id: number;
+  /**
+   * Only documents management agrees to show the public.
+   */
+  licences?:
+    | {
+        /**
+         * For example "Pharmacy and Poisons Board licence".
+         */
+        name: string;
+        number: string;
+        validUntil?: string | null;
+        file?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  team?:
+    | {
+        name: string;
+        role: string;
+        photo?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  clients?:
+    | {
+        name: string;
+        county?: string | null;
+        supplied?: string | null;
+        permission: boolean;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Shown in the top bar and footer of every page.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1013,6 +1074,41 @@ export interface Setting {
   saturdayCloses: string;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "company_select".
+ */
+export interface CompanySelect<T extends boolean = true> {
+  licences?:
+    | T
+    | {
+        name?: T;
+        number?: T;
+        validUntil?: T;
+        file?: T;
+        id?: T;
+      };
+  team?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        photo?: T;
+        id?: T;
+      };
+  clients?:
+    | T
+    | {
+        name?: T;
+        county?: T;
+        supplied?: T;
+        permission?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
