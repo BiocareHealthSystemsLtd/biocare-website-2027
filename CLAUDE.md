@@ -81,7 +81,8 @@ Any URL change needs a 301 in the Redirects collection in the same change.
 - Ask before adding a dependency, changing a URL pattern or touching production data.
 
 ## Current status
-Phase: 0 (setup) done and live at https://biocare-website-2027.vercel.app; R2 not connected yet.
-Next: phase 1 (foundations). Update this line at the end of every phase.
+Phase: 1 (foundations) built on branch phase-1-foundations, waiting for review. Phase 0 is live at
+https://biocare-website-2027.vercel.app; R2 not connected yet. Next: phase 2 (catalogue). Update
+this line at the end of every phase.
 The owner reviews on Vercel, not localhost. The GitHub repo is public. All environments share one
 database for now, so migrations and test data affect the live site (see docs/decisions.md).

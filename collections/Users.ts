@@ -5,6 +5,7 @@ import { isAdmin, isAdminField, isAdminOrSelf } from '@/lib/access'
 export const Users: CollectionConfig = {
   slug: 'users',
   admin: {
+    group: 'Settings',
     useAsTitle: 'name',
     defaultColumns: ['name', 'email', 'role'],
   },

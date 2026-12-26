@@ -5,7 +5,7 @@ import { isAdminOrEditor } from '@/lib/access'
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'File', plural: 'Photos and files' },
-  admin: { useAsTitle: 'alt' },
+  admin: { group: 'Content', useAsTitle: 'alt' },
   access: {
     read: () => true,
     create: isAdminOrEditor,

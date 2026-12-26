@@ -64,3 +64,24 @@ Why: owner's choice. No secret may ever be committed; the planning files are pub
 ### 2026-12-26: Site hidden from Google until launch
 Decision: public pages carry `noindex`, set in `app/(site)/layout.tsx`.
 Why: the unfinished site will be reachable on a Vercel address. Remove it on launch day.
+
+## Phase 1
+
+### 2026-12-26: Consumable ranges are a type of category
+Decision: a category is either an equipment category or a consumables range; a range lists its items
+(name, code, pack size, compatible machines) in the same record.
+Why: the plan has no separate collection for ranges, and items never get a page of their own.
+
+### 2026-12-26: Spec sign-off is enforced by the site
+Decision: only an engineer or admin can tick "Specs checked"; the name and date fill in on saving,
+and a change to the specs by anyone else removes the sign-off. Engineers cannot publish.
+Why: the sign-off line is the site's main proof of trust, so it must not be possible to type it in.
+
+### 2026-12-26: Only admins and sales can open enquiries
+Decision: editors and engineers cannot read the Enquiries collection.
+Why: it holds buyers' contact details (Data Protection Act, 2019). A sales lead who edits products
+and answers enquiries needs the admin role or a second account.
+
+### 2026-12-26: Search box and Equipment menu panel move to phase 2
+Decision: the header has plain links for now.
+Why: both need categories, products and the search page, which phase 2 builds.
