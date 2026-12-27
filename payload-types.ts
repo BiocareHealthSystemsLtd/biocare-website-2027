@@ -316,6 +316,9 @@ export interface Category {
    */
   intro?: string | null;
   photo?: (number | null) | Media;
+  /**
+   * Listed on the page by name, so buyers and Google can find them.
+   */
   items?:
     | {
         name: string;

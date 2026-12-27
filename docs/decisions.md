@@ -207,3 +207,15 @@ old addresses go to the new articles. Claims without proof were removed: exclusi
 certified, best price, and remarks about competitors. The six new guides stay drafts until an
 engineer puts their name to them.
 Why: pages that say the same thing compete with each other in Google.
+
+### 2026-12-27: Part of the product sheet reached the live database by accident
+What happened: `npm run import:products -- content/products.csv --check` was run against the shared
+database. Payload dropped `--check`, so it imported for real until it was stopped: 29 of the 45
+products, 15 brands and 29 redirects. Until then the live database held no products, brands or item
+lists from phase 6, although the entries above describe them as published.
+Decision: the import commands now end with `--`, which makes Payload pass options on, and a unit test
+guards it. Finishing or undoing the import waits for the owner.
+
+### 2026-12-27: Content is tried on a temporary local Postgres
+Decision: imports and quality checks run against a throwaway Postgres on the developer's computer.
+Why: all environments share one database, so a test there changes the live site.

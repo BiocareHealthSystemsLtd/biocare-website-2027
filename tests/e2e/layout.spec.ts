@@ -21,6 +21,8 @@ test('an unknown address returns 404 inside the site layout', async ({ page }) =
   expect(response?.status()).toBe(404)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('There is no page at this address')
   await expect(page.getByRole('contentinfo')).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await expect(page).toHaveTitle('Page not found | Biocare')
 })
 
 test('nothing overflows on a 360 px phone', async ({ page }) => {

@@ -131,3 +131,10 @@ test('links in articles go to real pages, and search titles and descriptions fit
     expect(fields.seoDescription.length, path).toBeLessThanOrEqual(170)
   }
 })
+
+test('import commands pass their options on, so --check never saves', () => {
+  // Payload drops anything starting with "--" unless the command ends with a bare "--".
+  const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
+  expect(scripts['import:products']).toMatch(/ --$/)
+  expect(scripts['import:redirects']).toMatch(/ --$/)
+})

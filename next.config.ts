@@ -8,6 +8,8 @@ const mediaUrl = process.env.NEXT_PUBLIC_MEDIA_URL
 
 const nextConfig: NextConfig = {
   images: {
+    // 50 is for the backgrounds, which sit under a layer of ink.
+    qualities: [50, 75],
     localPatterns: [
       { pathname: '/brand/**' },
       { pathname: '/photos/**' },

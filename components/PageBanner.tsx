@@ -10,7 +10,16 @@ import { PageIntro } from './PageIntro'
 export function PhotoBackdrop({ photo, children }: { photo: Scene; children: ReactNode }) {
   return (
     <div className="on-photo relative isolate overflow-hidden bg-ink text-white">
-      <Image src={photo.src} alt="" fill preload sizes="100vw" className="-z-10 object-cover" />
+      <Image
+        src={photo.src}
+        alt=""
+        fill
+        preload
+        fetchPriority="high"
+        quality={50}
+        sizes="100vw"
+        className="-z-10 object-cover"
+      />
       <div className="absolute inset-0 -z-10 bg-ink/72" />
       {children}
       {photo.credit ? (

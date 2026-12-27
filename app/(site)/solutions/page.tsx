@@ -7,7 +7,7 @@ import { scenes } from '@/lib/photos'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
-  title: 'Clinic, laboratory and theatre equipment packages in Kenya | Biocare',
+  title: 'Clinic, lab and theatre equipment packages in Kenya | Biocare',
   description:
     'Equipment packages from Biocare for clinics, laboratories, maternity wards and theatres in Kenya, delivered and installed in one order.',
   path: '/solutions',

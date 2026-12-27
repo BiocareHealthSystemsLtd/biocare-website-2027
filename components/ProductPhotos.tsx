@@ -18,6 +18,7 @@ export function ProductPhotos({ photos }: { photos: Photo[] }) {
             alt={main.alt}
             fill
             preload
+            fetchPriority="high"
             sizes="(min-width: 1280px) 590px, (min-width: 1024px) 46vw, 92vw"
             className="object-contain p-4 mix-blend-multiply md:p-6"
           />

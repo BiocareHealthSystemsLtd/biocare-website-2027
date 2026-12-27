@@ -2,6 +2,8 @@
  * Adds or updates products from the sheet (docs/product-sheet.md):
  *   npm run import:products -- data/products.csv --check   reports problems, saves nothing
  *   npm run import:products -- data/products.csv
+ * The "--" that ends the command in package.json matters: without it Payload drops --check and the
+ * import saves for real.
  * Safe to run again. Empty cells leave the admin's text alone, and signed-off specs are never changed.
  */
 import { existsSync, readFileSync } from 'node:fs'
