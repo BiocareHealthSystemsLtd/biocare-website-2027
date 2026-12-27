@@ -28,8 +28,8 @@ in 06-development-plan.md before starting work.
 - npm test               Vitest unit tests
 - npm run test:e2e       Playwright end-to-end tests
 - npm run payload migrate         run database migrations
-- npm run content:load   first texts from content/ into the admin (skips what exists)
-- npm run import:products -- data/products.csv   import or update products from the sheet
+- npm run content:load   first texts, item lists and articles from content/ into the admin (skips what exists)
+- npm run import:products -- data/products.csv   import or update products from the sheet (first 45: content/products.csv)
 - npm run import:redirects -- docs/redirects.csv load the redirect map
 
 ## Folder map
@@ -43,6 +43,8 @@ in 06-development-plan.md before starting work.
 - lib/redirects.ts       old addresses from the Redirects collection; used by app/products, app/blog,
                          app/faq (301) and the catch-all page (308). www to apex is set in Vercel
 - lib/import/            reads and checks the product sheet
+- lib/photos.ts          background photographs per page and department (docs/photo-credits.md)
+- public/photos/         backgrounds, and makers' product photos used until the admin has our own
 - scripts/               product and redirect import scripts
 - docs/                  plan, admin guide, enquiry guide, runbooks, decisions
 
@@ -63,7 +65,7 @@ Any URL change needs a 301 in the Redirects collection in the same change.
   is shown. A failed email must never lose the enquiry.
 - Colours only from the tokens. Plum for the one main action per screen. Sky, lavender and
   ecg-red never carry text on white.
-- No stock photos, no AI images, no gradients, no carousels that move on their own, no emoji.
+- Real photographs only: no AI images. Licensed background photos are allowed (docs/photo-credits.md), no gradients, no carousels that move on their own, no emoji.
 - Copy: sentence case, plain words, buttons say what happens. Banned: cutting-edge, state-of-the-art,
   seamless, elevate, empower, world-class, one-stop shop.
 - Accessibility: WCAG 2.2 AA, 44 px tap targets, visible focus, alt text naming model and view,
@@ -84,8 +86,8 @@ Any URL change needs a 301 in the Redirects collection in the same change.
 - Ask before adding a dependency, changing a URL pattern or touching production data.
 
 ## Current status
-Phase: 5 (data and SEO migration) built on branch phase-5-migration, waiting for approval of the
-category list and for the filled product sheet. Phases 0 to 4 are live at
-https://biocare-website-2027.vercel.app; R2 not connected yet. Next: phase 6 (QA and speed). Update this line at the end of every phase.
+Phase: 6 started on branch phase-6-products-and-photos (products, articles and photographs from the
+old site). Phases 0 to 5 are live at https://biocare-website-2027.vercel.app; R2 not connected yet.
+Next: the rest of phase 6 (QA and speed). Update this line at the end of every phase.
 The owner reviews on Vercel, not localhost. The GitHub repo is public. All environments share one
 database for now, so migrations and test data affect the live site (see docs/decisions.md).

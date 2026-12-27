@@ -173,3 +173,37 @@ Why: the Data Protection Act asks for consent, and no request to Google is the c
 Decision: the site is `noindex` unless it is the production site and `NEXT_PUBLIC_SITE_URL` is
 biocarehealthsystems.co.ke.
 Why: nobody has to remember to remove the block on launch day, and previews can never be indexed.
+
+## Phase 6
+
+### 2026-12-27: Background photographs on the main pages
+Decision: the home page, section pages, categories, articles, about and contact have a photograph
+behind their title, under one flat layer of ink so white text stays readable. The owner asked for
+this; it replaces "no stock photos" for backgrounds only. They are real, licensed photographs, listed
+in `docs/photo-credits.md`, and are never captioned as Biocare's own premises.
+Why: the site looked flat. The quote form, search and legal pages stay plain.
+
+### 2026-12-27: Products from the old site are published, their spec tables are not
+Decision: 45 machines with a known brand and model were published from `content/products.csv`, with a
+new summary and up to three key figures from the maker. Full spec tables are saved but hidden until an
+engineer signs them; `docs/spec-sources.md` says where each came from. Machines without a maker's
+document have no figures. Stock says "On order" for all until sales confirms.
+Why: the old site had wrong figures (it gave the DH76 60 tests an hour; Dymind says 90).
+
+### 2026-12-27: Everything else is listed by name
+Decision: about 1,400 consumables, instruments and unbranded items from the old site are listed on
+their category or range page, from `content/catalogue-items.json`. Medicines, vaccines, fees and
+non-medical goods were left out. Staff edit the lists in the admin.
+Why: a page for each with one line of text would be thin, and thin pages hurt the whole site in search.
+
+### 2026-12-27: Manufacturer photos are stored with the site until R2 is connected
+Decision: `public/photos/products` holds the maker's picture of 29 models. A photo in the admin wins.
+Why: media storage is not set up yet, and products without pictures get fewer enquiries.
+
+### 2026-12-27: Eleven old articles became seven
+Decision: the four near-identical "suppliers" articles became one, and "supplies in Nairobi CBD" was
+joined with the wholesale guide. All keep their date and the Biocare Editorial Team byline, and the
+old addresses go to the new articles. Claims without proof were removed: exclusive supplier, KEBS
+certified, best price, and remarks about competitors. The six new guides stay drafts until an
+engineer puts their name to them.
+Why: pages that say the same thing compete with each other in Google.

@@ -24,7 +24,14 @@ test('the sitemap lists pages that work, and robots.txt points to it', async ({ 
   const sitemap = await (await request.get('/sitemap.xml')).text()
   const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
   expect(paths).toContain('/equipment')
-  for (const path of paths) expect((await request.get(path)).status(), path).toBe(200)
+  // Ten at a time, because the catalogue has well over a hundred pages.
+  for (let start = 0; start < paths.length; start += 10) {
+    await Promise.all(
+      paths.slice(start, start + 10).map(async (path) => {
+        expect((await request.get(path)).status(), path).toBe(200)
+      }),
+    )
+  }
   expect(await (await request.get('/robots.txt')).text()).toMatch(/Sitemap: .*\/sitemap\.xml/)
 })
 

@@ -41,6 +41,7 @@ admin, and specifications that are signed off are never changed by the import.
 | best for, included, warranty, installation | Plain text |
 | show price | `yes` only if management agrees to show it |
 | price from | Number in shillings |
+| consumables | Matching ranges, separated by `;`, e.g. `hematology-reagents; spare-parts` |
 | photos | File names, separated by `;`. The first is the main photo |
 | brochure | PDF file name |
 | google title, google description | Optional. At most 70 and 170 characters |
