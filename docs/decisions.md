@@ -214,7 +214,8 @@ database. Payload dropped `--check`, so it imported for real until it was stoppe
 products, 15 brands and 29 redirects. Until then the live database held no products, brands or item
 lists from phase 6, although the entries above describe them as published.
 Decision: the import commands now end with `--`, which makes Payload pass options on, and a unit test
-guards it. Finishing or undoing the import waits for the owner.
+guards it. The owner then approved finishing it: all 45 products, 23 brands, 1,391 listed items and 7
+articles were loaded the same day and match the tested copy.
 
 ### 2026-12-27: Content is tried on a temporary local Postgres
 Decision: imports and quality checks run against a throwaway Postgres on the developer's computer.
