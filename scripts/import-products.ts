@@ -70,8 +70,8 @@ parseCsv(readFileSync(file, 'utf8')).forEach((cells, index) => {
 
 console.log(`${rows.length} ready, ${notReady} without a status (skipped)`)
 const hasFiles = rows.some(({ photos, brochure }) => photos.length || brochure)
-if (hasFiles && !process.env.R2_BUCKET) {
-  problems.push('Photos need Cloudflare R2: fill the R2_ variables in .env.local first.')
+if (hasFiles && !process.env.STORAGE_BUCKET) {
+  problems.push('Photos need file storage: fill the STORAGE_ variables in .env.local first.')
 }
 if (problems.length) {
   console.error(problems.join('\n'))

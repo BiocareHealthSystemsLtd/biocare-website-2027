@@ -25,7 +25,7 @@ Changes to published content show on the site the next time someone opens the pa
    facts, not adjectives.
 4. Add photos, front view first, at least 1600 px wide and smaller than 4.5 MB. Describe each one,
    for example "Dymind DH36, front view". Add the brochure if you have the PDF.
-   **Do not upload photos or PDFs until IT confirms that photo storage (R2) is connected.** Files
+   **Do not upload photos or PDFs until IT confirms that photo storage is connected.** Files
    uploaded before then are lost.
 5. On the Specifications tab add up to three key specs, which show on the product card, and the full
    spec table copied from the maker's datasheet.

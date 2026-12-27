@@ -3,21 +3,28 @@
 Keys go only into Vercel (Project, Settings, Environment Variables) and `.env.local`. Never into
 chat, email or GitHub. After changing variables in Vercel, redeploy for them to take effect.
 
-## Photo storage: Cloudflare R2
+## Photo storage: Backblaze B2
 
-Needed before the first product photo. Uploads made without it are lost at the next deploy.
+Needed before the first upload in the admin. Files uploaded without it are lost at the next deploy.
 
-1. In Cloudflare open R2 and turn it on. It asks for a payment card; check the free allowance shown
-   there.
-2. Create a bucket named `biocare-media`.
-3. In the bucket's settings turn on the public development address (it ends in `r2.dev`). At launch,
-   replace it with a custom domain such as `media.biocarehealthsystems.co.ke`.
-4. Under R2 API tokens create a token with "Object Read & Write" for this bucket only. Cloudflare
-   shows the keys once.
-5. Add these in Vercel for Production and Preview, and in `.env.local`:
-   `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and
-   `NEXT_PUBLIC_MEDIA_URL` (the public address from step 3).
-6. Redeploy, then upload one photo in the admin and check that it shows.
+1. Create a Backblaze B2 account in the region EU Central. The region cannot be changed later.
+2. Create a bucket, for example `biocare-media-ke`, and keep it **Private**. The website serves the
+   files itself. Note the bucket's endpoint, which looks like `s3.eu-central-003.backblazeb2.com`.
+3. Under Application Keys add a key for this bucket only, with Read and Write access. Backblaze shows
+   the secret once.
+4. Add these in Vercel for Production and Preview:
+
+   | Variable | Value |
+   | --- | --- |
+   | `STORAGE_ENDPOINT` | the endpoint from step 2 |
+   | `STORAGE_BUCKET` | the bucket name |
+   | `STORAGE_KEY_ID` | the keyID |
+   | `STORAGE_SECRET_KEY` | the applicationKey |
+
+   Leave `NEXT_PUBLIC_MEDIA_URL` empty.
+5. Redeploy, then upload one photo in the admin and check that it still shows after another redeploy.
+
+Cloudflare R2 works with the same four variables if we ever move.
 
 Vercel refuses uploads over 4.5 MB through the admin. Save photos smaller than that.
 
