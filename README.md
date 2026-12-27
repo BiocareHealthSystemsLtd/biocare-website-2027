@@ -36,6 +36,13 @@ Uploads are kept in a local `media/` folder until the four `R2_` variables are s
 - Public pages: `app/(site)/`. Admin: `/admin`. Content model: `collections/`
 - Enquiry logic: `lib/enquiry/`. SEO helpers: `lib/seo/`. Media storage: `lib/storage/`
 
+## Guides
+
+- Adding products and articles: `docs/admin-guide.md`
+- Handling enquiries: `docs/enquiries.md`
+- When something breaks: `docs/runbooks.md`
+- Connecting photo storage and statistics: `docs/accounts-setup.md`
+
 ## Help
 
 Owner: Alex Mulwa, IT, Biocare Health Systems
