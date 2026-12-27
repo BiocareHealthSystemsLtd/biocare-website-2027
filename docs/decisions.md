@@ -220,3 +220,8 @@ articles were loaded the same day and match the tested copy.
 ### 2026-12-27: Content is tried on a temporary local Postgres
 Decision: imports and quality checks run against a throwaway Postgres on the developer's computer.
 Why: all environments share one database, so a test there changes the live site.
+
+### 2026-12-27: All products say "In stock, Nairobi"
+Decision: the owner asked for all 45 products to be marked in stock, in the admin and in
+`content/products.csv`. This replaces "On order for all until sales confirms".
+Next: staff change a product in the admin when it runs out.
