@@ -1,8 +1,9 @@
 import { Container } from '@/components/Container'
 import { ServiceForm } from '@/components/forms/ServiceForm'
 import { NoScriptContact } from '@/components/NoScriptContact'
-import { PageIntro } from '@/components/PageIntro'
+import { PageBanner } from '@/components/PageBanner'
 import { getSettings } from '@/lib/get-settings'
+import { scenes } from '@/lib/photos'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { telLink } from '@/lib/site-settings'
 
@@ -35,38 +36,41 @@ const services = [
 export default async function ServicePage() {
   const { salesPhone } = await getSettings()
   return (
-    <Container className="py-6 md:py-8">
-      <div className="max-w-3xl">
-        <PageIntro
-          trail={[{ label: 'Service', href: '/service' }]}
-          title="Request a service visit"
-          intro="Tell us about the machine and the problem, and our biomedical engineers will get back to you."
-        >
-          <p className="mt-3">
-            Machine down? Call{' '}
-            <a
-              href={telLink(salesPhone)}
-              className="tabular font-semibold whitespace-nowrap text-blue underline"
-            >
-              {salesPhone}
-            </a>{' '}
-            as well as sending this form.
-          </p>
-        </PageIntro>
-        <NoScriptContact />
-        <ServiceForm />
-        <section className="mt-12">
-          <h2 className="mb-4 text-h2 font-semibold">What our engineers do</h2>
-          <ul className="border-b border-rule">
-            {services.map(({ title, text }) => (
-              <li key={title} className="border-t border-rule py-4">
-                <h3 className="text-h3 font-semibold">{title}</h3>
-                <p className="mt-1">{text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-    </Container>
+    <>
+      <PageBanner
+        trail={[{ label: 'Service', href: '/service' }]}
+        title="Request a service visit"
+        intro="Tell us about the machine and the problem, and our biomedical engineers will get back to you."
+        photo={scenes.microscopes}
+      >
+        <p className="mt-3">
+          Machine down? Call{' '}
+          <a
+            href={telLink(salesPhone)}
+            className="tabular font-semibold whitespace-nowrap underline"
+          >
+            {salesPhone}
+          </a>{' '}
+          as well as sending this form.
+        </p>
+      </PageBanner>
+      <Container className="pb-8 md:pb-12">
+        <div className="max-w-3xl">
+          <NoScriptContact />
+          <ServiceForm />
+          <section className="mt-12">
+            <h2 className="mb-4 text-h2 font-semibold">What our engineers do</h2>
+            <ul className="border-b border-rule">
+              {services.map(({ title, text }) => (
+                <li key={title} className="border-t border-rule py-4">
+                  <h3 className="text-h3 font-semibold">{title}</h3>
+                  <p className="mt-1">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </Container>
+    </>
   )
 }

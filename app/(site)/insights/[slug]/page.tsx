@@ -3,13 +3,14 @@ import Image from 'next/image'
 
 import { Container } from '@/components/Container'
 import { JsonLd } from '@/components/JsonLd'
-import { PageIntro } from '@/components/PageIntro'
+import { PageBanner } from '@/components/PageBanner'
 import { ProductGrid } from '@/components/ProductGrid'
 import { RichContent } from '@/components/RichContent'
 import { loaded, loadedList, longDate } from '@/lib/catalogue/format'
 import { getPost, getPosts } from '@/lib/content/queries'
 import { articleJsonLd } from '@/lib/seo/json-ld'
 import { movedOrNotFound } from '@/lib/redirects'
+import { sceneForSlug } from '@/lib/photos'
 import { pageMetadata, shorten } from '@/lib/seo/metadata'
 import type { Media, Product } from '@/payload-types'
 
@@ -42,51 +43,54 @@ export default async function ArticlePage({ params }: Props) {
   )
 
   return (
-    <Container className="py-6 md:py-8">
-      <JsonLd
-        data={articleJsonLd({
-          title,
-          summary,
-          path,
-          author,
-          publishedOn,
-          reviewedOn,
-          image: photo?.url,
-        })}
-      />
-      <article>
-        <PageIntro
-          trail={[
-            { label: 'Articles', href: '/insights' },
-            { label: title, href: path },
-          ]}
-          title={title}
-          intro={summary}
-        >
-          <p className="mt-3 text-label text-slate">
-            By {author}, {longDate(publishedOn)}
-            {reviewedOn ? `. Reviewed ${longDate(reviewedOn)}` : null}
-          </p>
-        </PageIntro>
-        {photo?.url && photo.width && photo.height ? (
-          <Image
-            src={photo.url}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            priority
-            sizes="(min-width: 768px) 720px, 100vw"
-            className="mb-8 h-auto w-full max-w-[720px] rounded-card"
-          />
-        ) : null}
-        <RichContent data={body} />
-      </article>
-      {products.length > 0 && (
-        <section className="mt-12">
-          <h2 className="mb-4 text-h2 font-semibold">Equipment in this guide</h2>
-          <ProductGrid products={products} heading="h3" />
-        </section>
-      )}
-    </Container>
+    <>
+      <PageBanner
+        trail={[
+          { label: 'Articles', href: '/insights' },
+          { label: title, href: path },
+        ]}
+        title={title}
+        intro={summary}
+        photo={sceneForSlug(post.slug)}
+      >
+        <p className="mt-3 text-label">
+          By {author}, {longDate(publishedOn)}
+          {reviewedOn ? `. Reviewed ${longDate(reviewedOn)}` : null}
+        </p>
+      </PageBanner>
+      <Container className="pb-8 md:pb-12">
+        <JsonLd
+          data={articleJsonLd({
+            title,
+            summary,
+            path,
+            author,
+            publishedOn,
+            reviewedOn,
+            image: photo?.url,
+          })}
+        />
+        <article>
+          {photo?.url && photo.width && photo.height ? (
+            <Image
+              src={photo.url}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              priority
+              sizes="(min-width: 768px) 720px, 100vw"
+              className="mb-8 h-auto w-full max-w-[720px] rounded-card"
+            />
+          ) : null}
+          <RichContent data={body} />
+        </article>
+        {products.length > 0 && (
+          <section className="mt-12">
+            <h2 className="mb-4 text-h2 font-semibold">Equipment in this guide</h2>
+            <ProductGrid products={products} heading="h3" />
+          </section>
+        )}
+      </Container>
+    </>
   )
 }

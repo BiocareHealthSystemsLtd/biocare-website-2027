@@ -24,7 +24,7 @@ import {
 import { getAllProducts, getProduct, getRelatedProducts } from '@/lib/catalogue/queries'
 import { movedOrNotFound } from '@/lib/redirects'
 import { productJsonLd } from '@/lib/seo/json-ld'
-import { pageMetadata, shorten, siteUrl } from '@/lib/seo/metadata'
+import { describe, pageMetadata, siteUrl } from '@/lib/seo/metadata'
 import type { Brand, Category, Media } from '@/payload-types'
 
 type Props = { params: Promise<{ category: string; product: string }> }
@@ -41,10 +41,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct((await params).product)
   const path = product && productPath(product)
   if (!product || !path) return {}
-  const type = product.productType ? `, ${product.productType}` : ''
+  const short = `${product.name} in Kenya | Biocare`
+  const long = `${product.name}, ${product.productType} in Kenya | Biocare`
   return pageMetadata({
-    title: product.seo?.title || `${product.name}${type} in Kenya | Biocare`,
-    description: product.seo?.description || shorten(product.summary),
+    title: product.seo?.title || (product.productType && long.length <= 70 ? long : short),
+    description: product.seo?.description || describe(product.summary, 'Ask Biocare in Nairobi for a quote.'),
     path,
     image: loaded<Media>(product.seo?.image)?.url ?? productPhotos(product)[0]?.url,
   })

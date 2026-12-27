@@ -8,7 +8,11 @@ const mediaUrl = process.env.NEXT_PUBLIC_MEDIA_URL
 
 const nextConfig: NextConfig = {
   images: {
-    localPatterns: [{ pathname: '/brand/**' }, { pathname: '/api/media/file/**' }],
+    localPatterns: [
+      { pathname: '/brand/**' },
+      { pathname: '/photos/**' },
+      { pathname: '/api/media/file/**' },
+    ],
     remotePatterns: mediaUrl ? [new URL(`${mediaUrl.replace(/\/$/, '')}/**`)] : [],
   },
   turbopack: { root },

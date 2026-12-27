@@ -25,7 +25,7 @@ export function ProductCard({ product, heading: Heading = 'h3' }: ProductCardPro
             alt={photo.alt}
             fill
             sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 92vw"
-            className="object-contain p-4"
+            className="object-contain p-4 mix-blend-multiply"
           />
         ) : (
           <p className="text-label text-slate">Photo to follow</p>

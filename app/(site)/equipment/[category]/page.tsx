@@ -2,13 +2,15 @@ import type { Metadata } from 'next'
 
 import { Container } from '@/components/Container'
 import { FilteredProducts } from '@/components/FilteredProducts'
-import { PageIntro } from '@/components/PageIntro'
+import { PageBanner } from '@/components/PageBanner'
+import { ItemList } from '@/components/ItemList'
 import { ProductCard } from '@/components/ProductCard'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { categoryPath, loaded } from '@/lib/catalogue/format'
 import { getCategories, getCategory, getProductsInCategory } from '@/lib/catalogue/queries'
 import { movedOrNotFound } from '@/lib/redirects'
-import { pageMetadata, shorten } from '@/lib/seo/metadata'
+import { departmentScenes } from '@/lib/photos'
+import { describe, pageMetadata } from '@/lib/seo/metadata'
 import type { Brand } from '@/payload-types'
 
 type Props = { params: Promise<{ category: string }> }
@@ -26,13 +28,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: category.seo?.title || `${category.title} in Kenya | Biocare`,
     description:
       category.seo?.description ||
-      shorten(
-        category.intro ||
-          `${category.title} supplied, installed and serviced in Kenya by Biocare Health Systems, Nairobi.`,
+      describe(
+        category.intro || `${category.title} for hospitals, clinics and laboratories.`,
+        'Supplied and serviced in Kenya by Biocare, Nairobi.',
       ),
     path: categoryPath(category),
     image: loaded(category.seo?.image)?.url ?? undefined,
-    noindex: products.length === 0,
+    noindex: products.length === 0 && !category.items?.length,
   })
 }
 
@@ -41,38 +43,52 @@ export default async function CategoryPage({ params }: Props) {
   const category = await getCategory('equipment', slug)
   if (!category) return movedOrNotFound(`/equipment/${slug}`)
   const products = await getProductsInCategory(category.id)
+  const items = category.items ?? []
 
   return (
-    <Container className="py-6 md:py-8">
-      <PageIntro
+    <>
+      <PageBanner
         trail={[
           { label: 'Equipment', href: '/equipment' },
           { label: category.title, href: categoryPath(category) },
         ]}
-        title={category.title}
+        title={`${category.title} in Kenya`}
         intro={category.intro}
+        photo={category.department ? departmentScenes[category.department] : null}
       />
-      {products.length ? (
-        <FilteredProducts
-          items={products.map((product) => ({
-            id: product.id,
-            brand: loaded<Brand>(product.brand)?.name ?? null,
-            type: product.productType || null,
-            inStock: product.stockStatus === 'in-stock',
-            card: <ProductCard product={product} heading="h2" />,
-          }))}
-        />
-      ) : (
-        <div className="flex flex-col items-start gap-4">
-          <p>
-            We are adding our models to this page. Tell us what you need and we will send options
-            and a quote.
-          </p>
-          <WhatsAppButton
-            message={`Hello Biocare, I am looking for ${category.title.toLowerCase()}. I need: `}
+      <Container className="pb-8 md:pb-12">
+        {products.length > 0 && (
+          <FilteredProducts
+            items={products.map((product) => ({
+              id: product.id,
+              brand: loaded<Brand>(product.brand)?.name ?? null,
+              type: product.productType || null,
+              inStock: product.stockStatus === 'in-stock',
+              card: <ProductCard product={product} heading="h2" />,
+            }))}
           />
-        </div>
-      )}
-    </Container>
+        )}
+        {items.length > 0 && (
+          <section className={products.length ? 'mt-12' : ''}>
+            <h2 className="mb-4 text-h2 font-semibold">
+              {products.length ? 'We also supply' : 'What we supply'}
+            </h2>
+            <ItemList items={items} />
+          </section>
+        )}
+        {(items.length > 0 || !products.length) && (
+          <div className="mt-8 flex flex-col items-start gap-4">
+            <p>
+              {items.length
+                ? 'Tell us which one you need and how many, and we will send options and a quote.'
+                : 'We are adding our models to this page. Tell us what you need and we will send options and a quote.'}
+            </p>
+            <WhatsAppButton
+              message={`Hello Biocare, I am looking for ${category.title.toLowerCase()}. I need: `}
+            />
+          </div>
+        )}
+      </Container>
+    </>
   )
 }

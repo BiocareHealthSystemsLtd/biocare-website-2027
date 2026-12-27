@@ -7,7 +7,7 @@ import { JsonLd } from './JsonLd'
 export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
   const crumbs = [{ label: 'Home', href: '/' }, ...trail]
   return (
-    <nav aria-label="Breadcrumb" className="text-label text-slate">
+    <nav aria-label="Breadcrumb" className="text-label text-slate in-[.on-photo]:text-white">
       <ol className="flex flex-wrap items-center gap-x-2">
         {crumbs.map(({ label, href }, index) => {
           const last = index === crumbs.length - 1
@@ -27,7 +27,7 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
                     fill="none"
                     strokeWidth="2"
                     aria-hidden="true"
-                    className="stroke-slate"
+                    className="stroke-current"
                   >
                     <path d="M9 5l7 7-7 7" />
                   </svg>
