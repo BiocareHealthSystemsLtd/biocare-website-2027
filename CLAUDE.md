@@ -89,7 +89,8 @@ Any URL change needs a 301 in the Redirects collection in the same change.
 Phase: 6. Products, articles, photographs, first QA round and the staff guides are done and live at
 https://biocare-website-2027.vercel.app. Left in phase 6: testing on real phones, proofreading, and
 10 test quotes on the live site (check there that Gmail and Turnstile are on).
-Photo storage (Backblaze) and Sentry are not connected yet.
+Photo storage (Backblaze) works on the live site; .env.local has no storage keys. Sentry is not
+installed yet.
 Update this at the end of every phase.
 The owner reviews on Vercel, not localhost. The GitHub repo is public. All environments share one
 database for now, so migrations and test data affect the live site (see docs/decisions.md).
