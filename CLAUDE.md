@@ -14,7 +14,7 @@ in 06-development-plan.md before starting work.
 - Neon Postgres (Payload Postgres adapter); search with Postgres full-text + pg_trgm
 - Tailwind CSS v4, tokens in app/globals.css (from docs/plan/05-ui-design.md); no other UI kit
 - Fonts via next/font: Archivo (headings, width 87.5) and IBM Plex Sans (body)
-- Media on Cloudflare R2 through Payload's S3 storage adapter
+- Media on Backblaze B2 (private bucket) through Payload's S3 storage adapter; see lib/storage/media.ts
 - Forms: React Hook Form + Zod, Cloudflare Turnstile, Upstash rate limit
 - Email: Nodemailer over Gmail SMTP (app password) to the company Gmail. Never Resend or SendGrid.
 - WhatsApp: wa.me links with the enquiry prefilled
@@ -88,7 +88,8 @@ Any URL change needs a 301 in the Redirects collection in the same change.
 ## Current status
 Phase: 6. Products, articles, photographs, first QA round and the staff guides are done and live at
 https://biocare-website-2027.vercel.app. Left in phase 6: testing on real phones, proofreading, and
-10 test quotes on the live site (check there that Gmail and Turnstile are on). R2 and Sentry are not connected yet.
+10 test quotes on the live site (check there that Gmail and Turnstile are on).
+Photo storage (Backblaze) and Sentry are not connected yet.
 Update this at the end of every phase.
 The owner reviews on Vercel, not localhost. The GitHub repo is public. All environments share one
 database for now, so migrations and test data affect the live site (see docs/decisions.md).

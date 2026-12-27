@@ -225,3 +225,9 @@ Why: all environments share one database, so a test there changes the live site.
 Decision: the owner asked for all 45 products to be marked in stock, in the admin and in
 `content/products.csv`. This replaces "On order for all until sales confirms".
 Next: staff change a product in the admin when it runs out.
+
+### 2026-12-27: Photos go to Backblaze B2 instead of Cloudflare R2
+Decision: uploads are stored in a private Backblaze bucket and served by the website. The `R2_`
+variables became `STORAGE_` ones, which work with any S3 service.
+Why: R2 asks for a payment card before it can be turned on; Backblaze does not.
+Revisit: if photo traffic gets near Backblaze's free limits.

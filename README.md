@@ -7,7 +7,7 @@ Plan and decisions: `docs/`. Instructions for Claude Code: `CLAUDE.md`.
 
 - Node.js 24 LTS and npm
 - Git and a GitHub account with access to the repo
-- Access to the Neon project, the Cloudflare account (DNS + R2) and the Vercel team
+- Access to the Neon project, Cloudflare (DNS), Backblaze (photos) and the Vercel team
 - VS Code with Claude Code, ESLint and Tailwind CSS IntelliSense
 
 ## First run
@@ -19,7 +19,7 @@ Plan and decisions: `docs/`. Instructions for Claude Code: `CLAUDE.md`.
 4. `npm run payload migrate`
 5. `npm run dev`, then open http://localhost:3000/admin and create the first user, who becomes an admin
 
-Uploads are kept in a local `media/` folder until the four `R2_` variables are set.
+Uploads are kept in a local `media/` folder until the four `STORAGE_` variables are set.
 
 ## Day to day
 

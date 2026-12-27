@@ -48,10 +48,10 @@ Buyers see "We could not save your request" and are offered WhatsApp, so watch W
 
 ## Photos are missing
 
-- **Uploaded in the admin**: check that all four `R2_` variables and `NEXT_PUBLIC_MEDIA_URL` are set
-  in Vercel. Files uploaded before R2 was connected are lost and must be uploaded again.
-- **All uploaded photos at once**: the R2 token expired, or the bucket's public address was turned
-  off. Setup is in `docs/accounts-setup.md`.
+- **Uploaded in the admin**: check that all four `STORAGE_` variables are set in Vercel. Files
+  uploaded before storage was connected are lost and must be uploaded again.
+- **All uploaded photos at once**: the Backblaze key was deleted, or the account reached its free
+  limit. Check both in Backblaze. Setup is in `docs/accounts-setup.md`.
 - **Maker photos and backgrounds** are files in `public/photos`. If they are missing, roll back.
 
 ## Content was changed or loaded by mistake

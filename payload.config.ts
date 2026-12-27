@@ -17,7 +17,7 @@ import { Solutions } from './collections/Solutions'
 import { Users } from './collections/Users'
 import { Company } from './globals/Company'
 import { Settings } from './globals/Settings'
-import { r2Storage } from './lib/storage/r2'
+import { mediaStorage } from './lib/storage/media'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 
@@ -53,5 +53,5 @@ export default buildConfig({
     push: false,
   }),
   sharp,
-  plugins: [r2Storage()],
+  plugins: [mediaStorage()],
 })
