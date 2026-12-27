@@ -1,7 +1,9 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 
 import { consumableRanges, equipmentCategories } from '../../content/categories'
+import { makerPhotos } from '../../lib/catalogue/maker-photos'
+import { parseMarkdown } from '../../lib/content/parse-markdown'
 import { parseCsv } from '../../lib/import/csv'
 import { readProductRow } from '../../lib/import/product-row'
 import { slugify } from '../../lib/slug'
@@ -63,12 +65,22 @@ test('categories are unique, and each address is what its name suggests', () => 
   expect(slugs.every((slug) => slug === slugify(slug))).toBe(true)
 })
 
-test('the redirect map and the product sheet only use categories that exist', () => {
+const products = parseCsv(readFileSync('content/products.csv', 'utf8'))
+const productPage = ({ category, name }: Record<string, string>) =>
+  `/equipment/${category}/${slugify(name)}`
+const articles = readdirSync('content/articles').map((file) => ({
+  path: `/insights/${file.replace('.md', '')}`,
+  ...parseMarkdown(readFileSync(`content/articles/${file}`, 'utf8')),
+}))
+
+test('the redirect map and the product sheet only use pages that exist', () => {
   const pages = ['/equipment', '/consumables', '/solutions', '/service', '/about', '/contact', '/insights']
   const live = new Set([
     ...pages,
     ...equipmentCategories.map(({ slug }) => `/equipment/${slug}`),
     ...consumableRanges.map(({ slug }) => `/consumables/${slug}`),
+    ...products.map(productPage),
+    ...articles.filter(({ fields }) => fields.author).map(({ path }) => path),
   ])
   const redirects = parseCsv(readFileSync('docs/redirects.csv', 'utf8'))
   expect(redirects.filter(({ to }) => !live.has(to))).toEqual([])
@@ -78,4 +90,51 @@ test('the redirect map and the product sheet only use categories that exist', ()
   expect(sheet.filter(({ category }) => !live.has(`/equipment/${category}`))).toEqual([])
   const errors = sheet.flatMap((cells) => readProductRow({ ...cells, status: 'draft' })?.problems ?? [])
   expect(errors).toEqual([])
+})
+
+test('every product we publish is ready, and has its own page address', () => {
+  const rows = products.map((cells) => readProductRow(cells))
+  expect(rows.flatMap((row) => row?.problems ?? ['no status'])).toEqual([])
+  const slugs = rows.map((row) => row?.row?.slug)
+  expect(new Set(slugs).size).toBe(products.length)
+  for (const slug of makerPhotos) {
+    expect(slugs).toContain(slug)
+    expect(existsSync(`public/photos/products/${slug}.webp`), slug).toBe(true)
+  }
+})
+
+test('item lists belong to a category and never repeat a name', () => {
+  const lists: Record<string, string[]> = JSON.parse(
+    readFileSync('content/catalogue-items.json', 'utf8'),
+  )
+  const pages = [
+    ...equipmentCategories.map(({ slug }) => `/equipment/${slug}`),
+    ...consumableRanges.map(({ slug }) => `/consumables/${slug}`),
+  ]
+  expect(Object.keys(lists).filter((path) => !pages.includes(path))).toEqual([])
+  for (const [path, names] of Object.entries(lists)) {
+    expect(new Set(names).size, path).toBe(names.length)
+  }
+})
+
+test('links in articles go to real pages, and search titles and descriptions fit', () => {
+  const pages = new Set([
+    ...['/equipment', '/consumables', '/solutions', '/service', '/about', '/contact', '/quote'],
+    ...equipmentCategories.map(({ slug }) => `/equipment/${slug}`),
+    ...consumableRanges.map(({ slug }) => `/consumables/${slug}`),
+    ...products.map(productPage),
+  ])
+  for (const { path, fields, body } of articles) {
+    const links = [...body.matchAll(/\]\((\/[^)]*)\)/g)].map(([, link]) => link)
+    expect(links.filter((link) => !pages.has(link)), path).toEqual([])
+    expect(fields.seoTitle.length, path).toBeLessThanOrEqual(70)
+    expect(fields.seoDescription.length, path).toBeLessThanOrEqual(170)
+  }
+})
+
+test('import commands pass their options on, so --check never saves', () => {
+  // Payload drops anything starting with "--" unless the command ends with a bare "--".
+  const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
+  expect(scripts['import:products']).toMatch(/ --$/)
+  expect(scripts['import:redirects']).toMatch(/ --$/)
 })

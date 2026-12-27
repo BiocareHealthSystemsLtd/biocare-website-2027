@@ -2,6 +2,8 @@
  * Adds or updates products from the sheet (docs/product-sheet.md):
  *   npm run import:products -- data/products.csv --check   reports problems, saves nothing
  *   npm run import:products -- data/products.csv
+ * The "--" that ends the command in package.json matters: without it Payload drops --check and the
+ * import saves for real.
  * Safe to run again. Empty cells leave the admin's text alone, and signed-off specs are never changed.
  */
 import { existsSync, readFileSync } from 'node:fs'
@@ -10,6 +12,7 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 
 import { parseCsv } from '../lib/import/csv'
+import { sendOldAddress } from '../lib/import/old-address'
 import { readProductRow, type ProductRow } from '../lib/import/product-row'
 import { slugify } from '../lib/slug'
 
@@ -26,13 +29,15 @@ const payload = await getPayload({ config })
 
 const { docs: categories } = await payload.find({
   collection: 'categories',
-  where: { type: { equals: 'equipment' } },
   pagination: false,
   depth: 0,
 })
 const { docs: brands } = await payload.find({ collection: 'brands', pagination: false, depth: 0 })
 const brandIds = new Map(brands.map(({ slug, id }) => [slug, id]))
-const categoryIds = new Map(categories.map(({ slug, id }) => [slug, id]))
+const idsOf = (type: 'equipment' | 'consumables') =>
+  new Map(categories.filter((item) => item.type === type).map(({ slug, id }) => [slug, id]))
+const categoryIds = idsOf('equipment')
+const rangeIds = idsOf('consumables')
 
 // Check the whole sheet first, so a mistake in line 90 does not leave a half-done import.
 const rows: ProductRow[] = []
@@ -52,6 +57,9 @@ parseCsv(readFileSync(file, 'utf8')).forEach((cells, index) => {
     if (!categoryIds.has(row.category)) found.push(`category: "${cells.category}" does not exist`)
     if (seen.has(row.slug)) found.push(`name: same as line ${seen.get(row.slug)}`)
     seen.set(row.slug, line)
+    for (const range of row.consumables) {
+      if (!rangeIds.has(range)) found.push(`consumables: "${range}" does not exist`)
+    }
     for (const name of [...row.photos, row.brochure ?? []].flat()) {
       if (!existsSync(path.join(photoFolder, name))) found.push(`${name}: not in data/photos`)
     }
@@ -98,19 +106,6 @@ async function mediaId(filename: string, alt: string): Promise<number> {
   return id
 }
 
-async function sendOldAddress(oldAddress: string, to: string) {
-  const from = `/products?product=${oldAddress}`
-  const { docs } = await payload.find({
-    collection: 'redirects',
-    where: { from: { equals: from } },
-    limit: 1,
-  })
-  if (docs[0]?.to === to) return
-  if (docs[0]) {
-    await payload.update({ collection: 'redirects', id: docs[0].id, data: { to }, context })
-  } else await payload.create({ collection: 'redirects', data: { from, to }, context })
-}
-
 for (const row of rows) {
   const { slug, fields, status } = row
   const { docs } = await payload.find({
@@ -134,21 +129,26 @@ for (const row of rows) {
     category: categoryIds.get(row.category)!,
     ...(row.brand ? { brand: await brandId(row.brand) } : {}),
     ...(photos.length ? { photos } : {}),
+    ...(row.consumables.length
+      ? { reagents: row.consumables.map((range) => rangeIds.get(range)!) }
+      : {}),
     ...(row.brochure ? { brochure: await mediaId(row.brochure, `${fields.name} brochure`) } : {}),
     ...(row.specGroups && !signed ? { specGroups: row.specGroups } : {}),
     _status: published ? ('published' as const) : ('draft' as const),
   }
-  if (existing) {
-    await payload.update({
-      collection: 'products',
-      id: existing.id,
-      data,
-      draft: !published,
-      context,
-    })
-  } else await payload.create({ collection: 'products', data, draft: true, context })
+  // A new product is always created as a draft, so publishing is the second step.
+  const id =
+    existing?.id ??
+    (await payload.create({ collection: 'products', data, draft: true, context })).id
+  if (existing || published) {
+    await payload.update({ collection: 'products', id, data, draft: !published, context })
+  }
   if (published && row.oldAddress) {
-    await sendOldAddress(row.oldAddress, `/equipment/${row.category}/${slug}`)
+    await sendOldAddress(
+      payload,
+      `/products?product=${row.oldAddress}`,
+      `/equipment/${row.category}/${slug}`,
+    )
   }
   const note = signed && row.specGroups ? ' (signed specs kept)' : ''
   console.log(`${existing ? 'updated' : 'added  '} ${data._status.padEnd(9)} ${fields.name}${note}`)

@@ -8,7 +8,7 @@ export function SolutionCard({ solution }: { solution: Solution }) {
   return (
     <article className="flex h-full flex-col rounded-card border border-rule p-5">
       <h3 className="text-h3 font-semibold">
-        <Link href={`/solutions/${slug}`} className="hover:underline">
+        <Link href={`/solutions/${slug}`} className="inline-flex min-h-11 items-center hover:underline">
           {title}
         </Link>
       </h3>

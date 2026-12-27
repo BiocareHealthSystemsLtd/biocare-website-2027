@@ -12,7 +12,8 @@ export const defaultSettings = {
 
 /** The showroom on Google Maps: Biocare's own listing. */
 export const showroomMap = {
-  directions: 'https://maps.app.goo.gl/uXyL8c71pXF9P9w19',
+  directions:
+    'https://www.google.com/maps/dir/?api=1&destination=Biocare%20Health%20Systems%20Limited%2C%20Chambers%20Road%2C%20Ngara%2C%20Nairobi',
   embed:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.825227749008!2d36.82420807584557!3d-1.2783935359779374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f172e2cf6c4df%3A0xe9f7df8640f1a30f!2sBiocare%20Health%20Systems%20Limited!5e0!3m2!1sen!2ske!4v1719398845012!5m2!1sen!2ske',
 }

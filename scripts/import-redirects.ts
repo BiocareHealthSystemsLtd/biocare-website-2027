@@ -8,7 +8,7 @@ import config from '@payload-config'
 import { sql } from '@payloadcms/db-postgres'
 import { getPayload } from 'payload'
 
-import { categoryPath } from '../lib/catalogue/format'
+import { categoryPath, productPath } from '../lib/catalogue/format'
 import { parseCsv } from '../lib/import/csv'
 
 const file = process.argv.find((argument) => argument.endsWith('.csv'))
@@ -23,8 +23,18 @@ const { docs: categories } = await payload.find({
   pagination: false,
   depth: 0,
 })
+const published = { _status: { equals: 'published' } }
+const [{ docs: products }, { docs: posts }] = await Promise.all([
+  payload.find({ collection: 'products', where: published, pagination: false, depth: 1 }),
+  payload.find({ collection: 'posts', where: published, pagination: false, depth: 0 }),
+])
 const pages = ['/equipment', '/consumables', '/solutions', '/service', '/about', '/contact', '/insights', '/quote']
-const live = new Set([...pages, ...categories.map(categoryPath)])
+const live = new Set([
+  ...pages,
+  ...categories.map(categoryPath),
+  ...products.map(productPath),
+  ...posts.map(({ slug }) => `/insights/${slug}`),
+])
 
 const rows = parseCsv(readFileSync(file, 'utf8'))
 const missing = [...new Set(rows.map(({ to }) => to))].filter((to) => !live.has(to))

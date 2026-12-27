@@ -48,10 +48,10 @@ export const Categories: CollectionConfig = {
     { name: 'photo', type: 'upload', relationTo: 'media' },
     {
       name: 'items',
-      label: 'Items in this range',
+      label: 'Items without a page of their own',
       type: 'array',
       labels: { singular: 'Item', plural: 'Items' },
-      admin: { condition: (data) => data?.type === 'consumables' },
+      admin: { description: 'Listed on the page by name, so buyers and Google can find them.' },
       fields: [
         {
           type: 'row',

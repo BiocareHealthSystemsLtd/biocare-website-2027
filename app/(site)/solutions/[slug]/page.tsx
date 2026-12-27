@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { Container } from '@/components/Container'
-import { PageIntro } from '@/components/PageIntro'
+import { PageBanner } from '@/components/PageBanner'
 import { ProductGrid } from '@/components/ProductGrid'
 import { QuoteButton } from '@/components/QuoteButton'
 import { RichContent } from '@/components/RichContent'
@@ -10,6 +10,7 @@ import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { loaded, loadedList } from '@/lib/catalogue/format'
 import { getSolution, getSolutions } from '@/lib/content/queries'
 import { movedOrNotFound } from '@/lib/redirects'
+import { sceneForSlug } from '@/lib/photos'
 import { pageMetadata, shorten } from '@/lib/seo/metadata'
 import type { Media, Product, Solution } from '@/payload-types'
 
@@ -52,61 +53,64 @@ export default async function SolutionPage({ params }: Props) {
     .filter(({ products }) => products.length > 0)
 
   return (
-    <Container className="py-6 md:py-8">
-      <PageIntro
+    <>
+      <PageBanner
         trail={[
           { label: 'Solutions', href: '/solutions' },
           { label: title, href: `/solutions/${solution.slug}` },
         ]}
         title={title}
         intro={summary}
+        photo={sceneForSlug(solution.slug)}
       >
         {suits ? <p className="mt-3">Suits: {suits}</p> : null}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <QuoteButton item={title} className="px-6" />
           <WhatsAppButton message={`Hello Biocare, I am asking about the ${title}.`} />
         </div>
-      </PageIntro>
-      <div className="flex flex-col gap-12">
-        {photo?.url && photo.width && photo.height ? (
-          <Image
-            src={photo.url}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            priority
-            sizes="(min-width: 768px) 720px, 100vw"
-            className="h-auto w-full max-w-[720px] rounded-card"
-          />
-        ) : null}
-        {contents?.length ? (
-          <section className="max-w-3xl">
-            <h2 className="mb-4 text-h2 font-semibold">What is in the package</h2>
-            <ul className="border-b border-rule">
-              {contents.map(({ id, name }) => (
-                <li key={id ?? name} className="border-t border-rule py-3">
-                  {name}
-                </li>
-              ))}
-            </ul>
-            {included ? (
+      </PageBanner>
+      <Container className="pb-8 md:pb-12">
+        <div className="flex flex-col gap-12">
+          {photo?.url && photo.width && photo.height ? (
+            <Image
+              src={photo.url}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              priority
+              sizes="(min-width: 768px) 720px, 100vw"
+              className="h-auto w-full max-w-[720px] rounded-card"
+            />
+          ) : null}
+          {contents?.length ? (
+            <section className="max-w-3xl">
+              <h2 className="mb-4 text-h2 font-semibold">What is in the package</h2>
+              <ul className="border-b border-rule">
+                {contents.map(({ id, name }) => (
+                  <li key={id ?? name} className="border-t border-rule py-3">
+                    {name}
+                  </li>
+                ))}
+              </ul>
+              {included ? (
+                <p className="mt-4">
+                  <span className="font-semibold">Also included:</span> {included}
+                </p>
+              ) : null}
               <p className="mt-4">
-                <span className="font-semibold">Also included:</span> {included}
+                You can change any item. Tell us what to add or leave out when you ask for the quote.
               </p>
-            ) : null}
-            <p className="mt-4">
-              You can change any item. Tell us what to add or leave out when you ask for the quote.
-            </p>
-          </section>
-        ) : null}
-        {levels.map(({ level, products }) => (
-          <section key={level}>
-            <h2 className="mb-4 text-h2 font-semibold">{levelLabels[level]}</h2>
-            <ProductGrid products={products} heading="h3" />
-          </section>
-        ))}
-        {body ? <RichContent data={body} /> : null}
-      </div>
-    </Container>
+            </section>
+          ) : null}
+          {levels.map(({ level, products }) => (
+            <section key={level}>
+              <h2 className="mb-4 text-h2 font-semibold">{levelLabels[level]}</h2>
+              <ProductGrid products={products} heading="h3" />
+            </section>
+          ))}
+          {body ? <RichContent data={body} /> : null}
+        </div>
+      </Container>
+    </>
   )
 }

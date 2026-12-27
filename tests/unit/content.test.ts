@@ -21,7 +21,8 @@ test.each(files)('$name has its titles and keeps the voice rules', ({ text }) =>
   expect(fields.seoTitle.length).toBeLessThanOrEqual(70)
   expect(fields.seoDescription.length).toBeLessThanOrEqual(170)
   expect(body).not.toMatch(/^# /m)
-  expect(text).not.toMatch(banned)
+  // The address of an old article is not our wording.
+  expect(text.replace(/^oldAddresses: .*$/m, '')).not.toMatch(banned)
 })
 
 test('packages fit the Google fields and keep the voice rules', () => {

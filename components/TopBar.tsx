@@ -22,7 +22,7 @@ const iconProps = {
 export function TopBar({ settings }: { settings: SiteSettings }) {
   const { weekdayOpens, weekdayCloses, saturdayOpens, saturdayCloses } = settings
   return (
-    <div className="bg-indigo text-label text-white">
+    <section aria-label="Call, message or search" className="bg-indigo text-label text-white">
       <Container className="flex items-center gap-x-4 md:gap-x-6">
         <a href={telLink(settings.salesPhone)} className={linkClass}>
           <svg {...iconProps}>
@@ -49,6 +49,6 @@ export function TopBar({ settings }: { settings: SiteSettings }) {
           <SearchIcon className="stroke-sky" />
         </Link>
       </Container>
-    </div>
+    </section>
   )
 }

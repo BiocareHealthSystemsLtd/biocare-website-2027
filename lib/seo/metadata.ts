@@ -33,6 +33,12 @@ export function pageMetadata({ title, description, path, image, noindex }: PageS
   }
 }
 
+/** A page's own words, with a closing line that says where when there is room for it. */
+export function describe(text: string, ending: string): string {
+  const full = `${text.trim()} ${ending}`
+  return full.length <= 160 ? full : shorten(text)
+}
+
 /** Cuts text at a word so Google shows a whole sentence fragment, not half a word. */
 export function shorten(text: string, max = 160): string {
   const clean = text.replace(/\s+/g, ' ').trim()

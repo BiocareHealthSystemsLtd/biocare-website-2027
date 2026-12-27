@@ -76,7 +76,7 @@ export function businessJsonLd(settings: SiteSettings) {
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'LocalBusiness'],
-    '@id': `/#business`,
+    '@id': `${siteUrl}/#business`,
     name: 'Biocare Health Systems Limited',
     url: siteUrl,
     logo: absolute('/brand/biocare-logo.png'),
@@ -119,7 +119,10 @@ export function articleJsonLd(article: ArticleInfo) {
     headline: article.title,
     description: article.summary,
     url: absolute(article.path),
-    author: { '@type': 'Person', name: article.author },
+    author: {
+      '@type': / team$/i.test(article.author) ? 'Organization' : 'Person',
+      name: article.author,
+    },
     publisher: { '@type': 'Organization', name: 'Biocare Health Systems Limited', url: siteUrl },
     datePublished: article.publishedOn,
     dateModified: article.reviewedOn || article.publishedOn,

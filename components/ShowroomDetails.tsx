@@ -1,6 +1,6 @@
 import { formatTime, showroomMap, telLink, type SiteSettings } from '@/lib/site-settings'
 
-const linkClass = 'text-blue underline'
+const linkClass = 'inline-flex min-h-11 items-center text-blue underline'
 
 /** Address, hours, phones and email, read from Settings. */
 export function ShowroomDetails({ settings }: { settings: SiteSettings }) {
@@ -12,7 +12,8 @@ export function ShowroomDetails({ settings }: { settings: SiteSettings }) {
         <address className="not-italic">
           {address}
           <br />
-          Behind Makini Herbal Clinic.{' '}
+          Behind Makini Herbal Clinic.
+          <br />
           <a href={showroomMap.directions} className={linkClass}>
             Get directions
           </a>

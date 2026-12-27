@@ -13,6 +13,7 @@ export type ProductRow = {
   photos: string[]
   brochure?: string
   oldAddress?: string
+  consumables: string[]
   specGroups?: SpecGroup[]
   fields: {
     name: string
@@ -121,6 +122,10 @@ export function readProductRow(cells: Record<string, string>): RowResult | null 
         .map((photo) => photo.trim())
         .filter(Boolean),
       brochure: cell('brochure') || undefined,
+      consumables: cell('consumables')
+        .split(/[;\n]/)
+        .map((range) => slugify(range))
+        .filter(Boolean),
       oldAddress: cell('old address').replace(/^.*[?&]product=/, '') || undefined,
       specGroups: specGroups.length ? specGroups : undefined,
       fields: filled({

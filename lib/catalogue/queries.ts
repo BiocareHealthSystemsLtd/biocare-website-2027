@@ -40,7 +40,7 @@ export const getListedCategories = cache(async (type: Category['type']): Promise
   if (type === 'consumables') return categories.filter(({ items }) => items?.length)
   const products = await getAllProducts()
   const used = new Set(products.map(({ category }) => loaded(category)?.id))
-  return categories.filter(({ id }) => used.has(id))
+  return categories.filter(({ id, items }) => used.has(id) || items?.length)
 })
 
 export const getCategory = cache(

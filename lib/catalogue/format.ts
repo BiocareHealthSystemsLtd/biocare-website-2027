@@ -1,4 +1,6 @@
+import type { Department } from '@/lib/photos'
 import type { Brand, Category, Media, Product } from '@/payload-types'
+import { makerPhotos } from './maker-photos'
 
 /** Relationships arrive as a record or, when not loaded, only an id. */
 export function loaded<T extends object>(value: number | T | null | undefined): T | null {
@@ -45,11 +47,18 @@ export const longDate = (iso: string) =>
 
 export type Photo = { url: string; alt: string }
 
-export function productPhotos(product: Pick<Product, 'photos'>): Photo[] {
-  return loadedList<Media>(product.photos).flatMap(({ url, alt }) => (url ? { url, alt } : []))
+/** Our own photos from the admin. Until there are any, the manufacturer's photo of that model. */
+export function productPhotos({
+  photos,
+  slug,
+  name,
+}: Pick<Product, 'photos' | 'slug' | 'name'>): Photo[] {
+  const own = loadedList<Media>(photos).flatMap(({ url, alt }) => (url ? { url, alt } : []))
+  if (own.length || !makerPhotos.has(slug)) return own
+  return [{ url: `/photos/products/${slug}.webp`, alt: `${name}, front view` }]
 }
 
-export const departments: { value: NonNullable<Category['department']>; label: string }[] = [
+export const departments: { value: Department; label: string }[] = [
   { value: 'laboratory', label: 'Laboratory' },
   { value: 'imaging', label: 'Imaging' },
   { value: 'theatre-icu', label: 'Theatre and ICU' },
@@ -58,13 +67,14 @@ export const departments: { value: NonNullable<Category['department']>; label: s
   { value: 'dental', label: 'Dental' },
 ]
 
-export type CategoryGroup = { label: string; categories: Category[] }
+export type CategoryGroup = { label: string; department?: Department; categories: Category[] }
 
 /** Categories under their menu heading, in menu order; those without one go last. */
 export function groupByDepartment(categories: Category[]): CategoryGroup[] {
   return [
     ...departments.map(({ value, label }) => ({
       label,
+      department: value,
       categories: categories.filter(({ department }) => department === value),
     })),
     { label: 'Other', categories: categories.filter(({ department }) => !department) },
